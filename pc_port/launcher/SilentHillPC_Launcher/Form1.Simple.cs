@@ -440,6 +440,8 @@ public partial class Form1
         if (id >= 3) v["hero_light"] = "2";
         // Ray-traced shadows, reflections and ambient occlusion: the RT presets.
         // Half size and few rays on RT Normal, the full picture above it.
+        // ray_tracing is the switch over the effects (the game's in-game menus).
+        v["ray_tracing"]    = rt > 0 ? "1" : "0";
         v["rt_shadows"]     = rt > 0 ? "1" : "0";
         v["rt_reflections"] = rt > 0 ? "1" : "0";
         v["rt_ao"]          = rt > 0 ? "1" : "0";
@@ -465,6 +467,7 @@ public partial class Form1
         { "shadow_resolution", "1024" }, { "bullet_decals", "0" }, { "widescreen_mode", "1" }, { "menu_pillarbox", "1" },
         { "fog_strength", "1.10" }, { "whole_map_exteriors", "2" }, { "world_visibility", "1" },
         { "per_pixel_lighting", "0" }, { "chara_per_pixel_light", "1" }, { "hero_light", "2" },
+        { "ray_tracing", "0" },
         { "rt_shadows", "0" }, { "rt_reflections", "0" }, { "rt_ao", "0" }, { "rt_half_resolution", "0" },
         { "rt_shadow_samples", "4" }, { "rt_ao_samples", "4" }, { "rt_gi", "0" }, { "rt_gi_samples", "2" },
     };
@@ -496,7 +499,9 @@ public partial class Form1
                     if ((id == 4 || id == 7) && config.Get(kv.Key, "2").Trim() == "0") { same = false; break; }
                     continue;
                 }
-                double have = SimpleNumber(config.Get(kv.Key, SimpleDefaults[kv.Key]));
+                // A config from before the switch existed: an effect on was ray tracing on.
+                string fallback = kv.Key == "ray_tracing" ? config.Get("rt_shadows", "0") : SimpleDefaults[kv.Key];
+                double have = SimpleNumber(config.Get(kv.Key, fallback));
                 if (double.IsNaN(have) || Math.Abs(have - SimpleNumber(kv.Value)) > 0.001) { same = false; break; }
             }
             if (same) return id;

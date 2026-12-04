@@ -23,6 +23,7 @@
 #include "psx_memory.h"
 #include "miniz.h"          /* mz_crc32: distinguish Japanese retail revisions */
 #include "pc_config.h"
+#include "pc_rt.h"
 #include "hires_override.h" /* HiresOverride_ClampBudgetToVram */
 #include "pc_audio_config.h"
 #include "pc_discord.h"
@@ -1525,7 +1526,7 @@ int main(int argc, char* argv[])
          * starts, which can take several seconds the first time after an
          * update. Better here, under a message, than as a freeze on the first
          * frame of play. Nothing happens for a player with both settings off. */
-        if (g_PcConfig.rtShadows || g_PcConfig.rtReflections || g_PcConfig.rtAo)
+        if (Pc_Rt_AnyOn())
         {
             extern void DbgOverlay_BootMessage(const char* line);
             if (g_grActiveBackend == PSYX_BACKEND_GL)

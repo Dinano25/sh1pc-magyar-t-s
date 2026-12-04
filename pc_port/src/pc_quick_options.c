@@ -37,6 +37,7 @@
 #include "pc_native_menu_draw.h"
 #include "pc_mouse_cursor.h"
 #include "pc_config.h"
+#include "pc_rt.h"
 #include "lang_text.h"
 #include "pc_cheats.h"
 #include "pc_confirm_dialog.h"
@@ -76,7 +77,8 @@ enum { QO_X_SHADOW = 0, QO_X_SPEAKERS, QO_X_BGM, QO_X_SFX,
        QO_X_DREAMSTR, QO_X_DREAMBLUR, QO_X_DPADMOVE, QO_X_CROSSHAIRSTYLE,
        QO_X_LINEGAP, QO_X_CHARALIGHT, QO_X_PPLIGHT, QO_X_HEROLIGHT, QO_X_HEROLIGHTFL, QO_X_FACEANIM,
        QO_X_CROSSHAIRMELEE, QO_X_AUTORELOAD, QO_X_WORLDVIS, QO_X_FLASHAIM,
-       QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW };
+       QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW,
+       QO_X_RTDENOISE };
 extern const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz);
 extern void        PcOpt_QuickExtraAdjust(int which, int dir);
 extern void        PcOpt_QuickViewReset(int mode);
@@ -84,7 +86,7 @@ extern void        PcOpt_QuickViewReset(int mode);
 #define QO_X_QUICK_WEAPONS 1000
 #define QO_GARBAGE  48
 #define QO_MAX_ROWS 17
-#define QO_PAGES    11
+#define QO_PAGES    12
 /* Every page lays out on the same row pitch -- the pitch QO_ROW_SLOTS rows
  * would get in the full-height panel -- and the panel shrinks to its rows.
  * Deriving the pitch from each page's own row count made the text a different
@@ -182,6 +184,23 @@ static const QoRowDef s_pageGfx2[] = {
     { ROW_EXTRA, NULL, QO_X_PPLIGHT,        "Per-Pixel Lighting" },
     { ROW_EXTRA, NULL, QO_X_HEROLIGHT,      "Hero Light" },
     { ROW_EXTRA, NULL, QO_X_HEROLIGHTFL,    "Hero Light with Flashlight" },
+    QO_NAV_ROW,
+    QO_CLOSE_ROW,
+};
+
+/* Ray tracing: the switch, and under it what it traces. The page exists only
+ * where the GPU traces rays (qo_page_step); qo_rt_page drops the rows the
+ * switch or an effect being off leaves without meaning. */
+static const QoRowDef s_pageRt[] = {
+    { ROW_OPT,   "ray_tracing",          0, "Ray Tracing" },
+    { ROW_OPT,   "rt_quality",           0, "Quality" },
+    { ROW_OPT,   "rt_shadows",           0, "Shadows" },
+    { ROW_OPT,   "rt_reflections",       0, "Reflections" },
+    { ROW_OPT,   "rt_ao",                0, "Ambient Occlusion" },
+    { ROW_OPT,   "rt_ao_strength",       0, "Occlusion Strength" },
+    { ROW_OPT,   "rt_gi",                0, "Bounce Light" },
+    { ROW_OPT,   "rt_gi_strength",       0, "Bounce Strength" },
+    { ROW_EXTRA, NULL, QO_X_RTDENOISE,      "Frame Blending" },
     QO_NAV_ROW,
     QO_CLOSE_ROW,
 };
@@ -468,7 +487,39 @@ static const QoRowDef* qo_gfx1_page(int* count)
     return s_noSnow;
 }
 
-enum { QO_PG_GFX1 = 0, QO_PG_GFX1B, QO_PG_GFX2, QO_PG_HUD, QO_PG_AUDIO, QO_PG_VIEW,
+static const QoRowDef* qo_rt_page(int* count)
+{
+    static QoRowDef rows[sizeof(s_pageRt) / sizeof(s_pageRt[0])];
+    static int      s_lastShape = -1;
+    const int       shape = (g_PcConfig.rayTracing ? 1 : 0) | (g_PcConfig.rtAo ? 2 : 0) | (g_PcConfig.rtGi ? 4 : 0);
+    int             i, n = 0;
+
+    for (i = 0; i < (int)(sizeof(s_pageRt) / sizeof(s_pageRt[0])); i++)
+    {
+        const QoRowDef* r      = &s_pageRt[i];
+        const int       master = r->kind == ROW_OPT && strcmp(r->key, "ray_tracing") == 0;
+
+        if (QO_IS_VALUE_ROW(r->kind) && !master)
+        {
+            if (!g_PcConfig.rayTracing)
+                continue;
+            if (r->key && strcmp(r->key, "rt_ao_strength") == 0 && !g_PcConfig.rtAo)
+                continue;
+            if (r->key && strcmp(r->key, "rt_gi_strength") == 0 && !g_PcConfig.rtGi)
+                continue;
+        }
+        rows[n++] = *r;
+    }
+    if (shape != s_lastShape)
+    {
+        s_lastShape     = shape;
+        s_viewRowsDirty = 1;
+    }
+    *count = n;
+    return rows;
+}
+
+enum { QO_PG_GFX1 = 0, QO_PG_GFX1B, QO_PG_GFX2, QO_PG_RT, QO_PG_HUD, QO_PG_AUDIO, QO_PG_VIEW,
        QO_PG_CHEATS1, QO_PG_CHEATS2, QO_PG_DEBUG1, QO_PG_DEBUG2, QO_PG_CONTROLS };
 
 #define QO_TABLE(t) (*count = (int)(sizeof(t) / sizeof((t)[0])), (t))
@@ -478,7 +529,8 @@ static int qo_page_step(int page, int dir)
 {
     do
         page = (page + dir + QO_PAGES) % QO_PAGES;
-    while (g_PcConfig.simpleMode && (page == QO_PG_GFX1B || page == QO_PG_GFX2));
+    while ((g_PcConfig.simpleMode && (page == QO_PG_GFX1B || page == QO_PG_GFX2 || page == QO_PG_RT)) ||
+           (page == QO_PG_RT && !Pc_Rt_Available()));
     return page;
 }
 
@@ -491,6 +543,7 @@ static const QoRowDef* qo_page_rows(int page, int* count)
         case QO_PG_GFX1:     return qo_gfx1_page(count);
         case QO_PG_GFX1B:    return qo_gfx1b_page(count);
         case QO_PG_GFX2:     return QO_TABLE(s_pageGfx2);
+        case QO_PG_RT:       return qo_rt_page(count);
         case QO_PG_HUD:      return QO_TABLE(s_pageHud);
         case QO_PG_AUDIO:    return QO_TABLE(s_pageAudio);
         case QO_PG_VIEW:     return qo_view_page(count);
@@ -506,7 +559,7 @@ static const QoRowDef* qo_page_rows(int page, int* count)
 /* The title, and the Previous / Next row's destinations. No slashes in these:
  * the row already separates its two destinations with one. */
 static const char* const s_pageNames[QO_PAGES] = {
-    "Graphics", "Graphics 2", "Lighting & Effects", "HUD", "Audio", "View",
+    "Graphics", "Graphics 2", "Lighting & Effects", "Ray Tracing", "HUD", "Audio", "View",
     "Cheats", "Cheat Actions", "Debug", "Debug Actions", "Controls" };
 
 /* ------------------------------------------------------------------ */
@@ -1610,6 +1663,7 @@ void Pc_QuickOptions_OfferSimple(void)
     Pc_ConfirmDialog_Open("SIMPLE PRESETS",
                           "Simple presets have been added to options, would you like to set these now?");
 }
+
 
 void Pc_QuickOptions_Toggle(void)
 {

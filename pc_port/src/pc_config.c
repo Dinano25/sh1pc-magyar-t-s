@@ -127,6 +127,7 @@ s_PcConfig g_PcConfig = {
     .minimap                 = 0, /* minimap overlay off by default */
     .anisoLevel              = 8,
     .shadowMapSize           = 1024,
+    .rayTracing              = 0,
     .rtShadows               = 0,
     .rtReflections           = 0,
     .rtAo                    = 0,
@@ -419,6 +420,7 @@ static const struct { const char* key; size_t off; } s_GlobalBinds[] = {
 #endif
 
 static int s_sawSimpleMode;  /* the config names simple_mode */
+static int s_sawRayTracing;  /* the config names ray_tracing */
 static int s_simpleOffered;  /* simple_offered: the presets offer has been shown */
 static void PcConfig_SimpleNewPlayer(void);
 
@@ -1475,6 +1477,11 @@ else if (strcmp(key, "enable_plugins") == 0)
             int v = atoi(value);
             g_PcConfig.shadowMapSize = (v < 256) ? 256 : ((v > 8192) ? 8192 : v);
         }
+        else if (strcmp(key, "ray_tracing") == 0)
+        {
+            g_PcConfig.rayTracing = atoi(value) ? 1 : 0;
+            s_sawRayTracing       = 1;
+        }
         else if (strcmp(key, "rt_shadows") == 0)
         {
             g_PcConfig.rtShadows = atoi(value) ? 1 : 0;
@@ -1924,6 +1931,14 @@ else if (strcmp(key, "enable_plugins") == 0)
         PcConfig_SaveKeyValue("config_version", vbuf);
     }
 
+    /* Before ray_tracing existed, an effect being on was ray tracing being on;
+     * a launcher of that time still writes only the effects. */
+    if (!s_sawRayTracing && (g_PcConfig.rtShadows || g_PcConfig.rtReflections || g_PcConfig.rtAo || g_PcConfig.rtGi))
+    {
+        g_PcConfig.rayTracing = 1;
+        PcConfig_SaveKeyValue("ray_tracing", "1");
+    }
+
     /* Asked on every start until it has been shown once, so quitting before
      * reaching the game does not lose it. A config that names the mode has
      * already been set by its player. */
@@ -2075,7 +2090,8 @@ void PcConfig_SimpleAfterVideo(void)
 
 int PcConfig_SimplePresetDetect(void)
 {
-    int p;
+    const int rt = g_PcConfig.rayTracing != 0;
+    int       p;
 
     /* The post effect, the tone map, the render scale and culling are the
      * player's to set under any preset. */
@@ -2094,8 +2110,8 @@ int PcConfig_SimplePresetDetect(void)
             (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors)) ||
             (g_PcConfig.perPixelLighting != 0) != v.pplight || (g_PcConfig.charaPerPixelLight != 0) != v.charaPp ||
             (v.hero >= 0 && g_PcConfig.heroLight != v.hero) ||
-            (g_PcConfig.rtShadows != 0) != (v.rt != 0) || (g_PcConfig.rtReflections != 0) != (v.rt != 0) ||
-            (g_PcConfig.rtAo != 0) != (v.rt != 0) || (g_PcConfig.rtGi != 0) != (v.rtGi != 0))
+            (rt && g_PcConfig.rtShadows) != (v.rt != 0) || (rt && g_PcConfig.rtReflections) != (v.rt != 0) ||
+            (rt && g_PcConfig.rtAo) != (v.rt != 0) || (rt && g_PcConfig.rtGi) != (v.rtGi != 0))
         {
             continue;
         }
@@ -2153,6 +2169,7 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.flashlightShadows  = (v.flash == 1 || v.flash == 3);
     g_PcConfig.shadowMapSize      = v.shadow;
     g_PcConfig.bulletDecals       = v.decals;
+    g_PcConfig.rayTracing         = (v.rt != 0);
     g_PcConfig.rtShadows          = (v.rt != 0);
     g_PcConfig.rtReflections      = (v.rt != 0);
     g_PcConfig.rtAo               = (v.rt != 0);
@@ -2195,6 +2212,7 @@ void PcConfig_SimplePresetApply(int p)
     PRESET_KEY("flashlight_shadows",   g_PcConfig.flashlightShadows);
     PRESET_KEY("shadow_resolution",    g_PcConfig.shadowMapSize);
     PRESET_KEY("bullet_decals",        g_PcConfig.bulletDecals);
+    PRESET_KEY("ray_tracing",          g_PcConfig.rayTracing);
     PRESET_KEY("rt_shadows",           g_PcConfig.rtShadows);
     PRESET_KEY("rt_reflections",       g_PcConfig.rtReflections);
     PRESET_KEY("rt_ao",                g_PcConfig.rtAo);
