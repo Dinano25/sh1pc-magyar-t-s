@@ -947,6 +947,7 @@ void Player_Update(s_SubCharacter* player, s_AnmHeader* anmHdr, GsCOORDINATE2* c
 
     extra = &g_SysWork.playerWork.extra;
 
+
     if (g_DeltaTime != Q12(0.0f))
     {
         Player_ReceiveDamage(player, extra);
@@ -3916,7 +3917,8 @@ void Player_LogicUpdate(s_SubCharacter* player, s_PlayerExtra* extra, GsCOORDINA
                  * that, so each mash barely advances the meter and the player
                  * dies before breaking free. Add the nominal 30 FPS step so one
                  * mash counts the same regardless of framerate. */
-                g_Player_GrabReleaseInputTimer += TIMESTEP_30_FPS;
+                /* Attract demos step at the recorded PSX frame times. */
+                g_Player_GrabReleaseInputTimer += (g_SysWork.sysFlags & SysFlag_DemoActive) ? g_DeltaTime : TIMESTEP_30_FPS;
 #else
                 g_Player_GrabReleaseInputTimer += g_DeltaTime;
 #endif
@@ -5915,7 +5917,8 @@ static bool Player_CombatAnimUpdate(s_SubCharacter* player, s_PlayerExtra* extra
                  * not this one, so this clear doesn't affect handgun. */
                 {
                     u8 wid = (u8)WEAPON_ATTACK_ID_GET(g_SysWork.playerCombat.weaponAttack);
-                    if (wid < EquippedWeaponId_Handgun) {
+                    /* Not in attract demos: retail never drains it. */
+                    if (wid < EquippedWeaponId_Handgun && !(g_SysWork.sysFlags & SysFlag_DemoActive)) {
                         g_Player_IsShooting    = 0;
                         g_Player_IsAttacking   = 0;
                         s_pcMtClickQueue       = 0;
@@ -6015,7 +6018,11 @@ static bool Player_CombatAnimUpdate(s_SubCharacter* player, s_PlayerExtra* extra
                 extra->model.anim.keyframeIdx < keyframeIdx0 &&
                 extra->model.anim.status == ANIM_STATUS(HarryAnim_HandgunRecoil, true) &&
 #ifdef SH_PC_PORT
-                s_pcMtClickQueue > 0 && !g_Player_IsMultiTapAttack)
+                /* Attract demos replay retail's input reading: the live
+                 * attack bits, not the port's click queue. */
+                ((g_SysWork.sysFlags & SysFlag_DemoActive)
+                     ? (g_Player_IsAttacking || g_Player_IsShooting)
+                     : (s_pcMtClickQueue > 0 && !g_Player_IsMultiTapAttack)))
 #else
                 (g_Player_IsAttacking || g_Player_IsShooting))
 #endif
@@ -6023,7 +6030,10 @@ static bool Player_CombatAnimUpdate(s_SubCharacter* player, s_PlayerExtra* extra
                 g_Player_IsMultiTapAttack = true;
 #ifdef SH_PC_PORT
                 /* Consume the click that triggered this multi-tap. */
-                s_pcMtClickQueue--;
+                if (!(g_SysWork.sysFlags & SysFlag_DemoActive))
+                {
+                    s_pcMtClickQueue--;
+                }
 #endif
             }
         }
@@ -6816,7 +6826,10 @@ bool Player_UpperBodyMainUpdate(s_SubCharacter* player, s_PlayerExtra* extra) //
                  * reached, so they never fired. Detect "reached or passed" the active
                  * anim's end keyframe. func_8004C564(,1) only on the HandgunAim
                  * (fuelling) completion, matching the == D_800C44F0[0] case above. */
-                else if (extra->model.anim.status < 76)
+                /* Not in demos: they step at PSX frame times, where retail's
+                 * == lands, and the fallback fired on the keyframe the last
+                 * animation left behind, skipping the raise. */
+                else if (extra->model.anim.status < 76 && !(g_SysWork.sysFlags & SysFlag_DemoActive))
                 {
                     const s_AnimInfo* info = &HARRY_BASE_ANIM_INFOS[extra->model.anim.status];
                     bool isBackward = !info->hasVariableDuration && info->duration.constant < 0;
@@ -6851,7 +6864,10 @@ bool Player_UpperBodyMainUpdate(s_SubCharacter* player, s_PlayerExtra* extra) //
                 }
 #ifdef SH_PC_PORT
                 // Detect anim-finished. Forward playback (duration > 0) ends at endKeyframeIdx; backward playback (negative duration, e.g. Q12(-35)) ends at startKeyframeIdx. Match only the correct bound for the playback direction.
-                else if (extra->model.anim.status < 76)
+                /* Not in demos: they step at PSX frame times, where retail's
+                 * == lands, and the fallback fired on the keyframe the last
+                 * animation left behind, skipping the raise. */
+                else if (extra->model.anim.status < 76 && !(g_SysWork.sysFlags & SysFlag_DemoActive))
                 {
                     const s_AnimInfo* info = &HARRY_BASE_ANIM_INFOS[extra->model.anim.status];
                     bool isBackward = !info->hasVariableDuration && info->duration.constant < 0;
@@ -7108,7 +7124,8 @@ bool Player_UpperBodyMainUpdate(s_SubCharacter* player, s_PlayerExtra* extra) //
                  (extra->model.anim.keyframeIdx <= D_800C44F0[D_800AF220].field_6)));
 #ifdef SH_PC_PORT
             // Direction-aware end-of-anim check (see AimStart fallback).
-            if (!aimStopReady && extra->model.anim.status < 76)
+            // Not in demos, for the same reason as there.
+            if (!aimStopReady && extra->model.anim.status < 76 && !(g_SysWork.sysFlags & SysFlag_DemoActive))
             {
                 const s_AnimInfo* info = &HARRY_BASE_ANIM_INFOS[extra->model.anim.status];
                 bool isBackward = !info->hasVariableDuration && info->duration.constant < 0;
@@ -7571,7 +7588,7 @@ void Player_CombatStateUpdate(s_SubCharacter* player, s_PlayerExtra* extra) // 0
 #ifdef SH_PC_PORT
                 /* Block phantom lingering-bit dispatch on melee only.
                  * Cleared by a fresh rising edge (see top of UpperBodyMain). */
-                && !(s_pcMeleeNeedsRelease &&
+                && !(s_pcMeleeNeedsRelease && !(g_SysWork.sysFlags & SysFlag_DemoActive) &&
                      g_SysWork.playerCombat.weaponAttack < WEAPON_ATTACK(EquippedWeaponId_Handgun, AttackInputType_Tap))
 #endif
                 )
