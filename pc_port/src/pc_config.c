@@ -81,7 +81,7 @@ s_PcConfig g_PcConfig = {
     .perPixelFlashlight = 0, /* DERIVED from flashlightMode */
     .flashlightShadows  = 1, /* per-pixel flashlight casts real-time shadows (on by default; only visible when perPixelFlashlight is on) */
     .renderScale          = 1.0f,
-    .fogStrength          = 1.10f, /* PSX-matched density; lower reveals more of the widened draw distance */
+    .fogStrength          = 1.00f, /* the game's own fog; lower reveals more of the widened draw distance */
     .flashlightIntensity  = 1.20f, /* per-pixel flashlight cone brightness scale, 0..6 */
     .flashlightSize       = 3.00f, /* per-pixel flashlight cone coverage multiplier */
     .flashlightIntensityFps = 2.10f, /* FPS-mode brightness (head-mounted) */
@@ -1926,6 +1926,18 @@ else if (strcmp(key, "enable_plugins") == 0)
                 g_PcConfig.darkHarry = 0;
                 PcConfig_SaveKeyValue("dark_harry", "0");
             }
+        }
+
+        /* v10: fog_strength 1.10 -> 1.00. Side-by-side shots against
+         * DuckStation (issue #223) matched at 1.00, the fog the game computes,
+         * unscaled; 1.10 hid what the console still shows at the fog's edge. */
+        if (g_PcConfig.configVersion < 10 &&
+            g_PcConfig.fogStrength > 1.095f && g_PcConfig.fogStrength < 1.105f)
+        {
+            extern float g_PsyX_FogStrength;
+            g_PcConfig.fogStrength = 1.00f;
+            g_PsyX_FogStrength     = 1.00f;
+            PcConfig_SaveKeyValue("fog_strength", "1.00");
         }
 
         /* v9: culling on by default (disable_culling 1 -> 0). It only drops what

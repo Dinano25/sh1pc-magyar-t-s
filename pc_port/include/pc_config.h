@@ -16,7 +16,7 @@
  *   6: pad_reload / pad_quick_turn default NONE -> rightshoulder / leftshoulder,
  *      filled only where the slot was unbound. (4 and 5 live on the mobile
  *      branches; numbering is shared so a merge never reuses a step.) */
-#define PC_CONFIG_VERSION 9
+#define PC_CONFIG_VERSION 10
 
 /* Minimap size range, as a percentage of the built-in MM_SIZE. The top end is a
  * little larger than the stock panel; the bottom end is a bit over half of it. */
@@ -262,7 +262,7 @@ typedef struct {
                              * derive it the other way (pp+shadows = Modern + Shadows). */
     int perPixelFlashlight; /* DERIVED from flashlightMode (legacy key: per_pixel_flashlight). */
     int flashlightShadows;  /* DERIVED from flashlightMode (legacy key: flashlight_shadows). */
-    float fogStrength;          /* distance-fog density scale, 0..2; 1.1 = PSX-matched. Lower to see further (config key: fog_strength) */
+    float fogStrength;          /* distance-fog density scale, 0..2; 1.0 = the game's own. Lower to see further (config key: fog_strength) */
     float flashlightIntensity;  /* per-pixel flashlight cone brightness scale, 0..3 (config key: flashlight_intensity) */
     float flashlightSize;       /* per-pixel flashlight cone coverage multiplier, 0..3 (config key: flashlight_size) */
     float flashlightIntensityFps; /* per-pixel flashlight brightness in FPS mode, 0..3 (config key: flashlight_intensity_fps) */

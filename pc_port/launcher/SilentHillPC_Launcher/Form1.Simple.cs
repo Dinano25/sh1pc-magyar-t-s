@@ -409,7 +409,7 @@ public partial class Form1
         var v = new Dictionary<string, string>
         {
             { "disable_culling", "0" }, { "preload_chunks", "1" },
-            { "fog_strength", "1.10" }, { "whole_map_exteriors", "2" },
+            { "fog_strength", "1.00" }, { "whole_map_exteriors", "2" },
         };
         if (id == 0)
         {
@@ -467,7 +467,7 @@ public partial class Form1
         { "render_scale", "1" }, { "native_resolution", "0" }, { "vsync", "0" }, { "fps_cap", "30" },
         { "texture_filter", "0" }, { "msaa", "0" }, { "use_pgxp", "0" }, { "flashlight_mode", "0" },
         { "shadow_resolution", "1024" }, { "bullet_decals", "0" }, { "widescreen_mode", "1" }, { "menu_pillarbox", "1" },
-        { "fog_strength", "1.10" }, { "whole_map_exteriors", "2" }, { "world_visibility", "1" },
+        { "fog_strength", "1.00" }, { "whole_map_exteriors", "2" }, { "world_visibility", "1" },
         { "per_pixel_lighting", "0" }, { "chara_per_pixel_light", "1" }, { "hero_light", "2" },
         { "ray_tracing", "0" }, { "vol_fog", "0" },
         { "rt_shadows", "0" }, { "rt_reflections", "0" }, { "rt_ao", "0" }, { "rt_half_resolution", "0" },
