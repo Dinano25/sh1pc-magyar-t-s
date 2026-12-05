@@ -1539,6 +1539,11 @@ int main(int argc, char* argv[])
             extern void Pc_Rt_MaterialsLoad(void);
             Pc_Rt_MaterialsLoad();
         }
+        if (g_PcConfig.volFog)
+        {
+            extern void PsyX_VolFog_WarmUp(void);
+            PsyX_VolFog_WarmUp();
+        }
         g_PsyX_FlashlightIntensityFps = g_PcConfig.flashlightIntensityFps;
         g_PsyX_FlashlightSizeFps      = g_PcConfig.flashlightSizeFps;
         SH_LOG("Effect intensity: flashlight %.2f, post %.2f, tonemap %.2f; flashlight size %.2f",

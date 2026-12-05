@@ -326,6 +326,8 @@ typedef struct {
     int minimap;             /* minimap overlay: 0 = off, 1 = square, 2 = circle (config key: minimap); default 0 */
     int anisoLevel;          /* max anisotropic taps, 1..16 (config key: aniso_level); default 8 */
     int shadowMapSize;       /* flashlight shadow-map resolution, 256..8192 (config key: shadow_resolution); default 1024 */
+    int volFog;              /* 1 = volumetric fog: a moving fog layer near the camera that characters push aside and the flashlight lights (config key: vol_fog); default 0, on in the High presets and up. Native OpenGL only */
+    float volFogDensity;     /* how thick that fog is, 0.1..3 (config key: vol_fog_density); default 1 */
     int rayTracing;          /* 1 = ray tracing on: the rt_* effects below apply only under it (config key: ray_tracing); default 0. A config with an effect on and no such key is read as on */
     int rtShadows;           /* 1 = ray-traced flashlight shadows in place of the shadow map, where the renderer and GPU can (config key: rt_shadows); default 0 */
     int rtReflections;       /* 1 = ray-traced reflections on the surfaces gamedata/rt_materials.txt names (config key: rt_reflections); default 0 */

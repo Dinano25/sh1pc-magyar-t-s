@@ -38,6 +38,7 @@
 #include "pc_mouse_cursor.h"
 #include "pc_config.h"
 #include "pc_rt.h"
+#include <PsyX/PsyX_public.h>
 #include "lang_text.h"
 #include "pc_cheats.h"
 #include "pc_confirm_dialog.h"
@@ -78,7 +79,7 @@ enum { QO_X_SHADOW = 0, QO_X_SPEAKERS, QO_X_BGM, QO_X_SFX,
        QO_X_LINEGAP, QO_X_CHARALIGHT, QO_X_PPLIGHT, QO_X_HEROLIGHT, QO_X_HEROLIGHTFL, QO_X_FACEANIM,
        QO_X_CROSSHAIRMELEE, QO_X_AUTORELOAD, QO_X_WORLDVIS, QO_X_FLASHAIM,
        QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW,
-       QO_X_RTDENOISE };
+       QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS };
 extern const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz);
 extern void        PcOpt_QuickExtraAdjust(int which, int dir);
 extern void        PcOpt_QuickViewReset(int mode);
@@ -148,6 +149,8 @@ static const QoRowDef s_pageGfx1b[] = {
     { ROW_OPT,   "tonemap",              0, NULL },
     { ROW_OPT,   "fog_strength",         0, NULL },
     { ROW_EXTRA, NULL, QO_X_WORLDVIS,       "World Visibility" },  /* fog below 1.0 only: qo_gfx1b_page */
+    { ROW_EXTRA, NULL, QO_X_VOLFOG,         "Volumetric Fog" },  /* where it can run: qo_gfx1b_page */
+    { ROW_EXTRA, NULL, QO_X_VOLFOGDENS,     "Volumetric Fog Density" },
     { ROW_OPT,   "bullet_decals",        0, NULL },
     { ROW_OPT,   "hd_font",              0, NULL },
     { ROW_OPT,   "builtin_hires",        0, "Load included HiRes textures" },
@@ -430,32 +433,34 @@ static const QoRowDef* qo_cheat_page(int cpage, int actions, int* count)
 }
 
 /* World Visibility only exists below fog 1.0, where the fog plane no longer
- * ends the view, so the page drops the row otherwise. */
+ * ends the view, and the volumetric fog only where the renderer can draw it,
+ * so the page drops those rows otherwise. */
 static const QoRowDef* qo_gfx1b_page(int* count)
 {
-    static QoRowDef s_noWv[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
-    static int      s_noWvCount = 0, s_lastShow = -1;
-    int             show = g_PcConfig.fogStrength < 1.0f;
-    int             i;
+    static QoRowDef s_rows[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
+    static int      s_lastShape = -1;
+    const int       wv    = g_PcConfig.fogStrength < 1.0f;
+    const int       vf    = PsyX_VolFog_Supported();
+    const int       shape = wv | (vf << 1);
+    int             i, n = 0;
 
-    if (show != s_lastShow)
+    for (i = 0; i < (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])); i++)
     {
-        s_lastShow      = show;
+        const QoRowDef* r = &s_pageGfx1b[i];
+
+        if (r->kind == ROW_EXTRA && r->extra == QO_X_WORLDVIS && !wv)
+            continue;
+        if (r->kind == ROW_EXTRA && (r->extra == QO_X_VOLFOG || r->extra == QO_X_VOLFOGDENS) && !vf)
+            continue;
+        s_rows[n++] = *r;
+    }
+    if (shape != s_lastShape)
+    {
+        s_lastShape     = shape;
         s_viewRowsDirty = 1;
     }
-    if (show)
-    {
-        *count = (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0]));
-        return s_pageGfx1b;
-    }
-    if (s_noWvCount == 0)
-    {
-        for (i = 0; i < (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])); i++)
-            if (!(s_pageGfx1b[i].kind == ROW_EXTRA && s_pageGfx1b[i].extra == QO_X_WORLDVIS))
-                s_noWv[s_noWvCount++] = s_pageGfx1b[i];
-    }
-    *count = s_noWvCount;
-    return s_noWv;
+    *count = n;
+    return s_rows;
 }
 
 /* PGXP Affects Snow means nothing with PGXP off, so the page drops the row then. */

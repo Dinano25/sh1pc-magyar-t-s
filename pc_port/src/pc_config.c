@@ -127,6 +127,8 @@ s_PcConfig g_PcConfig = {
     .minimap                 = 0, /* minimap overlay off by default */
     .anisoLevel              = 8,
     .shadowMapSize           = 1024,
+    .volFog                  = 0,
+    .volFogDensity           = 1.0f,
     .rayTracing              = 0,
     .rtShadows               = 0,
     .rtReflections           = 0,
@@ -1477,6 +1479,15 @@ else if (strcmp(key, "enable_plugins") == 0)
             int v = atoi(value);
             g_PcConfig.shadowMapSize = (v < 256) ? 256 : ((v > 8192) ? 8192 : v);
         }
+        else if (strcmp(key, "vol_fog") == 0)
+        {
+            g_PcConfig.volFog = atoi(value) ? 1 : 0;
+        }
+        else if (strcmp(key, "vol_fog_density") == 0)
+        {
+            float v = (float)atof(value);
+            g_PcConfig.volFogDensity = (v < 0.1f) ? 0.1f : ((v > 3.0f) ? 3.0f : v);
+        }
         else if (strcmp(key, "ray_tracing") == 0)
         {
             g_PcConfig.rayTracing = atoi(value) ? 1 : 0;
@@ -1989,7 +2000,7 @@ static void PcConfig_SimpleNewPlayer(void)
 /* hero: -1 = the preset leaves Hero Light alone. */
 /* rt: 0 = no ray tracing, else its level, with rtHalf, rtRays (shadow), rtAoRays
  * and rtGi (bounce rays, 0 = no bounce light). */
-typedef struct { int native, vsync, fps, filter, msaa, pgxp, flash, shadow, decals, town, preload, pplight, charaPp, hero, rt, rtHalf, rtRays, rtAoRays, rtGi; float fog; } SimplePreset;
+typedef struct { int native, vsync, fps, filter, msaa, pgxp, flash, shadow, decals, town, preload, pplight, charaPp, hero, rt, rtHalf, rtRays, rtAoRays, rtGi, volFog; float fog; } SimplePreset;
 
 static void PcConfig_SimplePresetValues(int p, SimplePreset* v)
 {
@@ -2016,6 +2027,8 @@ static void PcConfig_SimplePresetValues(int p, SimplePreset* v)
     v->pplight = (p >= PC_SIMPLE_NORMAL);
     v->charaPp = (p >= PC_SIMPLE_NORMAL);
     v->hero    = (p >= PC_SIMPLE_HIGH) ? 2 : -1;
+    /* Volumetric fog from High up. */
+    v->volFog  = (p >= PC_SIMPLE_HIGH);
 
     /* The whole map loaded up front: every preset where there is the memory
      * for it; on a phone or in a browser only from Normal up. */
@@ -2109,6 +2122,7 @@ int PcConfig_SimplePresetDetect(void)
             g_PcConfig.fogStrength > v.fog + 0.005f || g_PcConfig.fogStrength < v.fog - 0.005f ||
             (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors)) ||
             (g_PcConfig.perPixelLighting != 0) != v.pplight || (g_PcConfig.charaPerPixelLight != 0) != v.charaPp ||
+            (g_PcConfig.volFog != 0) != v.volFog ||
             (v.hero >= 0 && g_PcConfig.heroLight != v.hero) ||
             (rt && g_PcConfig.rtShadows) != (v.rt != 0) || (rt && g_PcConfig.rtReflections) != (v.rt != 0) ||
             (rt && g_PcConfig.rtAo) != (v.rt != 0) || (rt && g_PcConfig.rtGi) != (v.rtGi != 0))
@@ -2169,6 +2183,7 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.flashlightShadows  = (v.flash == 1 || v.flash == 3);
     g_PcConfig.shadowMapSize      = v.shadow;
     g_PcConfig.bulletDecals       = v.decals;
+    g_PcConfig.volFog             = v.volFog;
     g_PcConfig.rayTracing         = (v.rt != 0);
     g_PcConfig.rtShadows          = (v.rt != 0);
     g_PcConfig.rtReflections      = (v.rt != 0);
@@ -2212,6 +2227,7 @@ void PcConfig_SimplePresetApply(int p)
     PRESET_KEY("flashlight_shadows",   g_PcConfig.flashlightShadows);
     PRESET_KEY("shadow_resolution",    g_PcConfig.shadowMapSize);
     PRESET_KEY("bullet_decals",        g_PcConfig.bulletDecals);
+    PRESET_KEY("vol_fog",              g_PcConfig.volFog);
     PRESET_KEY("ray_tracing",          g_PcConfig.rayTracing);
     PRESET_KEY("rt_shadows",           g_PcConfig.rtShadows);
     PRESET_KEY("rt_reflections",       g_PcConfig.rtReflections);

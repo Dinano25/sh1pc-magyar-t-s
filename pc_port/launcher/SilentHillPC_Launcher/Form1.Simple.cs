@@ -438,6 +438,8 @@ public partial class Form1
         v["per_pixel_lighting"]    = id >= 2 ? "1" : "0";
         v["chara_per_pixel_light"] = id >= 2 ? "1" : "0";
         if (id >= 3) v["hero_light"] = "2";
+        // Volumetric fog from High up.
+        v["vol_fog"] = id >= 3 ? "1" : "0";
         // Ray-traced shadows, reflections and ambient occlusion: the RT presets.
         // Half size and few rays on RT Normal, the full picture above it.
         // ray_tracing is the switch over the effects (the game's in-game menus).
@@ -467,7 +469,7 @@ public partial class Form1
         { "shadow_resolution", "1024" }, { "bullet_decals", "0" }, { "widescreen_mode", "1" }, { "menu_pillarbox", "1" },
         { "fog_strength", "1.10" }, { "whole_map_exteriors", "2" }, { "world_visibility", "1" },
         { "per_pixel_lighting", "0" }, { "chara_per_pixel_light", "1" }, { "hero_light", "2" },
-        { "ray_tracing", "0" },
+        { "ray_tracing", "0" }, { "vol_fog", "0" },
         { "rt_shadows", "0" }, { "rt_reflections", "0" }, { "rt_ao", "0" }, { "rt_half_resolution", "0" },
         { "rt_shadow_samples", "4" }, { "rt_ao_samples", "4" }, { "rt_gi", "0" }, { "rt_gi_samples", "2" },
     };
