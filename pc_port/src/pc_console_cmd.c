@@ -605,6 +605,7 @@ static const char* const HELP_LINES[] = {
     " freeze [0|1]   hold the selected enemy still (freeze all/none)",
     " about          PC port credits",
     " pccredits [0|1]  PC port credits block in the staff roll",
+    " letterbox [0|1]  cutscene black bars on/off (bare = toggle), saved",
     " loga / logb    log Harry+camera pos/angles to SilentHill.log",
     "Quick Save: F6   Quick Load: F8 (work outside console)",
 };
@@ -1703,6 +1704,10 @@ void Pc_ConsoleExec(const char* line)
         } else {
             cprintf("afkegg: refused - %s", why);
         }
+    } else if (strcmp(cmd, "LETTERBOX") == 0) {
+        if (arg[0] == 0 || (arg[0] != '0') != (g_PcConfig.cutsceneLetterbox != 0))
+            PcConfig_LetterboxToggle();
+        cprintf("letterbox: %s", g_PcConfig.cutsceneLetterbox ? "on" : "off");
     } else if (strcmp(cmd, "NOCOL") == 0 || strcmp(cmd, "NOCOLLIDE") == 0) {
         cmd_nocol(arg);
     } else if (strcmp(cmd, "HEALTH") == 0 || strcmp(cmd, "HP") == 0) {

@@ -114,6 +114,7 @@ s_PcConfig g_PcConfig = {
     .crosshairSize       = 100.0f,
     .crosshairFpsAimOnly = 0, /* FPS crosshair: 0 = always shown, 1 = only while aiming */
     .crosshairHideMelee  = 0, /* 1 = no crosshair unless a gun is equipped */
+    .cutsceneLetterbox   = 1,
     .autoReload          = 2, /* 0 = reload button only, 1 = after a dry fire, 2 = original (also on aim) */
     .ragdoll             = 0,
     .textSize            = 100.0f,
@@ -1276,6 +1277,10 @@ void PcConfig_Load(const char* path)
         else if (strcmp(key, "crosshair_hide_melee") == 0)
         {
             g_PcConfig.crosshairHideMelee = (atoi(value) != 0);
+        }
+        else if (strcmp(key, "cutscene_letterbox") == 0)
+        {
+            g_PcConfig.cutsceneLetterbox = (atoi(value) != 0);
         }
         else if (strcmp(key, "auto_reload") == 0)
         {
@@ -2501,6 +2506,12 @@ void PcConfig_SaveBindLines(const char* const* lines, int count)
     }
     fclose(f);
     PcConfig_FreeLines(buf, n);
+}
+
+void PcConfig_LetterboxToggle(void)
+{
+    g_PcConfig.cutsceneLetterbox = !g_PcConfig.cutsceneLetterbox;
+    PcConfig_SaveKeyValue("cutscene_letterbox", g_PcConfig.cutsceneLetterbox ? "1" : "0");
 }
 
 void PcConfig_SaveKeyValue(const char* cfgKey, const char* cfgValue)

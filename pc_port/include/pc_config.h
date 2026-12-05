@@ -652,6 +652,10 @@ typedef struct {
      * camera; guns keep it. (config key: crosshair_hide_melee) */
     int crosshairHideMelee;
 
+    /* 0 = cutscenes play without the black bars at the top and bottom; the
+     * scene runs exactly as with them. (config key: cutscene_letterbox) */
+    int cutsceneLetterbox;
+
     /* Reloading a gun. 0 = only the reload button reloads (a touchscreen,
      * which has no reload button, still reloads after a dry fire); 1 = a dry
      * fire on an empty clip reloads, with the animation, in every camera (the
@@ -711,6 +715,8 @@ void PcConfig_SaveMapName(const char* mapName);
  * (control_style) and to publish game-owned lists (control_styles) so the
  * launcher reflects whatever the installed build supports. */
 void PcConfig_SaveKeyValue(const char* key, const char* value);
+/* cutscene_letterbox on/off, saved (quick menu and the console's letterbox). */
+void PcConfig_LetterboxToggle(void);
 
 /* The RT presets are Normal, High and Ultra with ray-traced shadows,
  * reflections and ambient occlusion on: RT Normal traces at half size with

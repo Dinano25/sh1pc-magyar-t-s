@@ -79,7 +79,7 @@ enum { QO_X_SHADOW = 0, QO_X_SPEAKERS, QO_X_BGM, QO_X_SFX,
        QO_X_LINEGAP, QO_X_CHARALIGHT, QO_X_PPLIGHT, QO_X_HEROLIGHT, QO_X_HEROLIGHTFL, QO_X_FACEANIM,
        QO_X_CROSSHAIRMELEE, QO_X_AUTORELOAD, QO_X_WORLDVIS, QO_X_FLASHAIM,
        QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW,
-       QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS };
+       QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS, QO_X_LETTERBOX };
 extern const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz);
 extern void        PcOpt_QuickExtraAdjust(int which, int dir);
 extern void        PcOpt_QuickViewReset(int mode);
@@ -153,7 +153,7 @@ static const QoRowDef s_pageGfx1b[] = {
     { ROW_EXTRA, NULL, QO_X_VOLFOGDENS,     "Volumetric Fog Density" },
     { ROW_OPT,   "bullet_decals",        0, NULL },
     { ROW_OPT,   "hd_font",              0, NULL },
-    { ROW_OPT,   "builtin_hires",        0, "Load included HiRes textures" },
+    { ROW_OPT,   "builtin_hires",        0, "Load Built-in Materials" },
     { ROW_EXTRA, NULL, QO_X_FACEANIM,       "Character Face Animation (WIP)" },
     QO_NAV_ROW,
     QO_CLOSE_ROW,
@@ -221,6 +221,7 @@ static const QoRowDef s_pageHud[] = {
     { ROW_EXTRA, NULL, QO_X_CROSSHAIRSTYLE,  "Crosshair Style" },
     { ROW_EXTRA, NULL, QO_X_CROSSHAIRMELEE,  "Hide Crosshair for Melee" },
     { ROW_OPT,   "low_health_glow",      0, NULL },
+    { ROW_EXTRA, NULL, QO_X_LETTERBOX,       "Cutscene Letterbox" },
     QO_NAV_ROW,
     QO_CLOSE_ROW,
 };
@@ -1559,11 +1560,7 @@ static void qo_row_value(const QoRowDef* r, char* out, int n)
         const void* h = PcOpt_QuickFind(r->key);
         const char* v = h ? PcOpt_QuickLabel(h, buf, (int)sizeof(buf)) : "?";
         int i;
-        if (strcmp(v, "Before_Pack") == 0)
-            v = Pc_LangQuick("Before Tex. Pack");
-        else if (strcmp(v, "After_Pack") == 0)
-            v = Pc_LangQuick("After Tex. Pack");
-        else if (h)
+        if (h)
             v = Pc_LangQuickMenu(v);
         for (i = 0; i < n - 1 && v[i]; i++)
             out[i] = (v[i] == '_') ? ' ' : v[i];
