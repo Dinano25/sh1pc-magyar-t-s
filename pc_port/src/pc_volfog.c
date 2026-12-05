@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "bodyprog/bodyprog.h"
+#include "bodyprog/collision/collision.h"
 #include <psyq/libgs.h>
 #include <PsyX/PsyX_public.h>
 
@@ -54,6 +55,103 @@ static void VolFog_Body(int slot, s32 chara, const VECTOR3* pos, float radius, f
     memcpy(s_prev[slot], p, sizeof(p));
     s_prevChara[slot] = chara;
     s_prevValid[slot] = 1;
+}
+
+/* The floor the mist lies on, one metre a cell, from the game's own ground
+ * lookup (the one the monsters use to find the floor at a point). A column
+ * with no ground loaded yet takes Harry's height and is asked again later.
+ * Nearest columns first, a limited number a frame. */
+#define GROUND_N      PSYX_VOLFOG_GROUND_N
+#define GROUND_BUDGET 96
+
+static float s_ground[GROUND_N * GROUND_N];
+static s32   s_groundX[GROUND_N * GROUND_N], s_groundZ[GROUND_N * GROUND_N];
+static u8    s_groundState[GROUND_N * GROUND_N]; /* 0 unknown, 1 ground, 2 none yet */
+static s32   s_groundMap = -1;
+static int   s_groundTick;
+
+static int VolFog_Wrap(int i)
+{
+    i %= GROUND_N;
+    return (i < 0) ? i + GROUND_N : i;
+}
+
+static void VolFog_Ground(const float feet[3])
+{
+    const int cx = (int)floorf(feet[0]), cz = (int)floorf(feet[2]);
+    int       budget = GROUND_BUDGET, changed = 0, ring, dx, dz;
+
+    if (s_groundMap != g_SavegamePtr->mapIdx)
+    {
+        memset(s_groundState, 0, sizeof(s_groundState));
+        s_groundMap = g_SavegamePtr->mapIdx;
+    }
+    s_groundTick = (s_groundTick + 1) % 30;
+
+    for (ring = 0; ring < GROUND_N / 2 && budget > 0; ring++)
+    {
+        for (dz = -ring; dz <= ring && budget > 0; dz++)
+        {
+            for (dx = -ring; dx <= ring && budget > 0; dx += ((dz == -ring || dz == ring) ? 1 : 2 * ring))
+            {
+                const int          ix = cx + dx, iz = cz + dz;
+                const int          slot = VolFog_Wrap(iz) * GROUND_N + VolFog_Wrap(ix);
+                s_CollisionSurface surf;
+
+                if (s_groundState[slot] != 0 && s_groundX[slot] == ix && s_groundZ[slot] == iz &&
+                    (s_groundState[slot] == 1 || s_groundTick != 0))
+                    continue;
+
+                Collision_SurfaceGet(&surf, ix * 4096 + 2048, iz * 4096 + 2048);
+                s_groundX[slot] = ix;
+                s_groundZ[slot] = iz;
+                if (surf.groundType == GroundType_Default)
+                {
+                    s_ground[slot]      = feet[1];
+                    s_groundState[slot] = 2;
+                }
+                else
+                {
+                    s_ground[slot]      = -(float)surf.groundHeight / 4096.0f;
+                    s_groundState[slot] = 1;
+                }
+                budget--;
+                changed = 1;
+            }
+        }
+    }
+    if (changed)
+    {
+        /* The lookup gives the top of whatever is there: a car's roof, the
+         * 6 m block a building's footprint reads as. Mist lies on the floor
+         * around them, so a column standing more than a metre above its
+         * lowest neighbour takes that neighbour's height. A building's inner
+         * columns keep their own (their neighbours are as high) and hold no
+         * fog below it. Kerbs and stairs rise less than that a metre. */
+        static float out[GROUND_N * GROUND_N];
+        int          x, z, i, j;
+
+        for (z = 0; z < GROUND_N; z++)
+        {
+            for (x = 0; x < GROUND_N; x++)
+            {
+                float lo = s_ground[z * GROUND_N + x];
+
+                for (j = -1; j <= 1; j++)
+                {
+                    for (i = -1; i <= 1; i++)
+                    {
+                        const float h = s_ground[VolFog_Wrap(z + j) * GROUND_N + VolFog_Wrap(x + i)];
+
+                        if (h < lo)
+                            lo = h;
+                    }
+                }
+                out[z * GROUND_N + x] = (s_ground[z * GROUND_N + x] - lo > 1.0f) ? lo : s_ground[z * GROUND_N + x];
+            }
+        }
+        PsyX_VolFog_Ground(out, 1.0f);
+    }
 }
 
 /* view = R * gte + T; gte = R^-1 * (view - T); metres = (gte.x, -gte.y, gte.z) / 256. */
@@ -112,6 +210,7 @@ void Pc_VolFog_FrameUpdate(void)
     VolFog_Body(0, g_SysWork.playerWork.player.model.charaId, &g_SysWork.playerWork.player.position, 0.55f, dt,
                 &bodies[n++]);
     memcpy(center, bodies[0].pos, sizeof(center));
+    VolFog_Ground(center);
     for (i = 0; i < NPC_COUNT_MAX; i++)
     {
         s_SubCharacter* npc = &g_SysWork.npcs[i];

@@ -5,7 +5,8 @@ drifts with a light wind, lies thickest as a knee-high mist over the floor,
 and is pushed aside by Harry and by every monster and character that walks
 through it: a moving body clears a path that closes again over a few seconds.
 In dark places, where the game has no fog of its own, it shows where the
-flashlight's beam crosses it.
+flashlight's beam crosses it, with either flashlight style, and anything
+standing in the beam casts a dark shaft through it.
 
 ## Turning it on
 
@@ -28,7 +29,9 @@ rows out.
 
 The fog is a grid around Harry, 40 m across and 10 m high in half-metre cells,
 anchored to the world: walking moves which part of the world the grid covers,
-not the fog in it. Each frame the GPU moves the fog one step: it drifts with
+not the fog in it. The mist lies on the floor under it, read from the game's
+own ground data a metre at a time, so it follows stairs, slopes and kerbs; the
+tops of cars and other obstacles are left out of that floor. Each frame the GPU moves the fog one step: it drifts with
 the wind, settles back toward the mist's resting shape, and is cleared and
 pushed sideways wherever a body moves through it. The game hands over each
 character's feet and speed every frame (`pc_port/src/pc_volfog.c`).
@@ -36,17 +39,19 @@ character's feet and speed every frame (`pc_port/src/pc_volfog.c`).
 Every 3D surface is then fogged by the stretch of grid between it and the
 camera (14 samples, up to 30 m): what lies behind the fog dims, and the fog
 adds its own light, the map's fog colour plus the flashlight's beam where the
-beam reaches it. Menus, the HUD and 2D screens are not fogged.
+beam reaches it. The beam is marched on its own, in finer steps over its reach,
+and each step checks the flashlight's shadow map: fog the lamp cannot see stays
+dark. The shadow map is drawn for this whenever the fog and the lamp are on,
+also when the surfaces take their shadows from the ray tracer or take none.
+Menus, the HUD and 2D screens are not fogged.
 
-Cost measured in the school at 1080p on an RTX 5060: 172 fps without, 136 fps
-with (about 1.6 ms a frame). The fog's shader is built at start-up when the
+Cost measured in the school on an RTX 5060: 177 fps without, 145 fps with
+(about 1.2 ms a frame, the beam included). The fog's shader is built at start-up when the
 setting is on.
 
 ## Limits
 
-- The mist's floor is the height Harry stands at: on stairs or a slope it sits
-  at his level, not the ground's.
-- Add-on characters drawn as replacement models (skins) are not fogged by it yet.
-- The beam is not shadowed in the fog yet: anything standing in the beam
-  should cut a dark shaft through it. That is the next step, with ray tracing
-  where it is on.
+- Where the game has no ground loaded yet (far parts of the map, the inside of
+  a building seen from the street), the mist's floor is the height Harry
+  stands at until the ground loads.
+- The match's flame shines every way and casts no shafts in the fog.
