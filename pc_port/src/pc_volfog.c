@@ -21,6 +21,18 @@ static float s_prev[1 + NPC_COUNT_MAX][3];
 static s32   s_prevChara[1 + NPC_COUNT_MAX];
 static int   s_prevValid[1 + NPC_COUNT_MAX];
 
+/* The body's own collision cylinder, so what clears the mist is the body and
+ * not a ring around it. Some keyframe tables store it negated; a zero (Harry
+ * mid get-up, a character between keyframes) keeps a person's width. */
+static float VolFog_Radius(const s_SubCharacter* chara)
+{
+    float r = fabsf((float)chara->collision.cylinder.radius / 4096.0f);
+
+    if (r < 0.05f)
+        return 0.3f;
+    return (r > 1.5f) ? 1.5f : r;
+}
+
 static void VolFog_ToMetres(const VECTOR3* p, float out[3])
 {
     out[0] = (float)p->vx / 4096.0f;
@@ -207,7 +219,8 @@ void Pc_VolFog_FrameUpdate(void)
         return;
     }
 
-    VolFog_Body(0, g_SysWork.playerWork.player.model.charaId, &g_SysWork.playerWork.player.position, 0.55f, dt,
+    VolFog_Body(0, g_SysWork.playerWork.player.model.charaId, &g_SysWork.playerWork.player.position,
+                VolFog_Radius(&g_SysWork.playerWork.player), dt,
                 &bodies[n++]);
     memcpy(center, bodies[0].pos, sizeof(center));
     VolFog_Ground(center);
@@ -221,7 +234,7 @@ void Pc_VolFog_FrameUpdate(void)
             continue;
         }
         if (n < PSYX_VOLFOG_MAX_BODIES)
-            VolFog_Body(1 + i, npc->model.charaId, &npc->position, 0.6f, dt, &bodies[n++]);
+            VolFog_Body(1 + i, npc->model.charaId, &npc->position, VolFog_Radius(npc), dt, &bodies[n++]);
     }
     PsyX_VolFog_Frame(m, center, dt, bodies, n);
 }

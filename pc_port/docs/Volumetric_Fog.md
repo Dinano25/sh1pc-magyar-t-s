@@ -6,10 +6,14 @@ finished; this page describes it for dev builds made with `-DSH_VOLFOG=ON`.
 An optional layer of fog near the camera, on top of the game's own fog. It
 drifts with a light wind, lies thickest as a knee-high mist over the floor,
 and is pushed aside by Harry and by every monster and character that walks
-through it: a moving body clears a path that closes again over a few seconds.
-In dark places, where the game has no fog of its own, it shows where the
-flashlight's beam crosses it, with either flashlight style, and anything
-standing in the beam casts a dark shaft through it. A lit match warms the
+through it: a moving body clears a path the width of its own collision
+cylinder, which closes again over a few seconds. Standing still clears
+nothing, so the mist settles back round their feet.
+In dark places, indoors and out at night, where the game's own fog is black,
+the ground mist gets a dim cool light of its own so it can be seen without a
+lamp; the thin haze above it does not, so the far edges of the view stay
+dark. The flashlight's beam lights it more strongly, with either flashlight
+style, and anything standing in the beam casts a dark shaft through it. A lit match warms the
 mist around Harry with a soft, flickering glow.
 
 ## Turning it on
