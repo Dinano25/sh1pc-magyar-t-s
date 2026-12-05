@@ -6,7 +6,8 @@ and is pushed aside by Harry and by every monster and character that walks
 through it: a moving body clears a path that closes again over a few seconds.
 In dark places, where the game has no fog of its own, it shows where the
 flashlight's beam crosses it, with either flashlight style, and anything
-standing in the beam casts a dark shaft through it.
+standing in the beam casts a dark shaft through it. A lit match warms the
+mist around Harry with a soft, flickering glow.
 
 ## Turning it on
 
@@ -54,4 +55,4 @@ setting is on.
 - Where the game has no ground loaded yet (far parts of the map, the inside of
   a building seen from the street), the mist's floor is the height Harry
   stands at until the ground loads.
-- The match's flame shines every way and casts no shafts in the fog.
+- The match's glow passes through whatever stands near it: it casts no shafts.
