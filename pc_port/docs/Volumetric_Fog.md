@@ -19,7 +19,9 @@ By day the haze takes the map's fog colour. In dark places, where the game's
 own fog is black, it gets a dim, cool grey light of its own, the same
 everywhere, so a dark room reads as one full of dust. The flashlight's beam
 lights the fog it crosses, with either flashlight style, and anything standing
-in the beam casts a dark shaft through it. A lit match warms the fog around
+in the beam casts a dark shaft through it. What the beam lights throws some of
+that light back into the room, so the fog behind Harry and outside the beam
+glows softly too, more the nearer it is to where the beam lands. A lit match warms the fog around
 Harry with a soft, flickering glow.
 
 ## Turning it on
