@@ -2186,6 +2186,24 @@ int Pc_WholeMapDrawActive(void)
 
     return Pc_WholeMapCellOutdoor(pcx, pcz);
 }
+
+/* Whether Harry stands on a street. The map's exterior flag alone takes a
+ * building hosted in a street map (the cafe in map0_s01, the Levin house) for
+ * outdoors; the cell under him, classified as for the whole-town mode, does
+ * not. A map with no room data is taken at its flag. */
+int Pc_PlayerOutdoors(void)
+{
+    s32 pcx;
+    s32 pcz;
+
+    if (!g_Map.isExterior)
+        return 0;
+    if (g_MapOverlayHdr.mapRoomIdxGet == NULL || g_Map.chunkGridCenter == NULL)
+        return 1;
+    pcx = FLOOR_TO_STEP(Q12_TO_Q8(g_SysWork.playerWork.player.position.vx), Q12_TO_Q8(CHUNK_CELL_SIZE));
+    pcz = FLOOR_TO_STEP(Q12_TO_Q8(g_SysWork.playerWork.player.position.vz), Q12_TO_Q8(CHUNK_CELL_SIZE));
+    return Pc_WholeMapCellOutdoor(pcx, pcz);
+}
 #endif
 
 void Ipd_ChunkMaterialsApply(s_MapTerrain* map) // 0x800433B8
