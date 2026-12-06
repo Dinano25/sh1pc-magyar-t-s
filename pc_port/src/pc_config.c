@@ -130,6 +130,8 @@ s_PcConfig g_PcConfig = {
     .shadowMapSize           = 1024,
     .volFog                  = 0,
     .volFogDensity           = 1.0f,
+    .volFogIndoor            = 0,
+    .volFogNight             = 0,
     .rayTracing              = 0,
     .rtShadows               = 0,
     .rtReflections           = 0,
@@ -1487,6 +1489,14 @@ else if (strcmp(key, "enable_plugins") == 0)
         else if (strcmp(key, "vol_fog") == 0)
         {
             g_PcConfig.volFog = (SH_VOLFOG && atoi(value)) ? 1 : 0;
+        }
+        else if (strcmp(key, "vol_fog_indoor") == 0)
+        {
+            g_PcConfig.volFogIndoor = atoi(value) ? 1 : 0;
+        }
+        else if (strcmp(key, "vol_fog_night") == 0)
+        {
+            g_PcConfig.volFogNight = atoi(value) ? 1 : 0;
         }
         else if (strcmp(key, "vol_fog_density") == 0)
         {

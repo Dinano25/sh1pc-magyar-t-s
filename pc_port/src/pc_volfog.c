@@ -202,6 +202,35 @@ static int VolFog_ViewToWorld(float m[12])
     return 1;
 }
 
+/* The fog is for the daytime streets; indoors and the streets where the map
+ * fogs to black each have their own setting. Indoors is the map's own
+ * exterior flag: interiors hosted inside a street map count as streets. */
+extern s_MapTerrain g_Map;
+extern float        g_PsyX_FogColor[3];
+extern float        g_PsyX_FogStrength;
+
+static int VolFog_Dark(void)
+{
+    return (g_PsyX_FogColor[0] + g_PsyX_FogColor[1] + g_PsyX_FogColor[2]) / 3.0f < 0.12f;
+}
+
+static int VolFog_WantedHere(void)
+{
+    if (!g_Map.isExterior)
+        return g_PcConfig.volFogIndoor;
+    if (VolFog_Dark())
+        return g_PcConfig.volFogNight;
+    return 1;
+}
+
+/* With the whole town drawn (fog below 1, World Visibility Full) the fog
+ * stands in for the game's own there, at its own density: by day only, as the
+ * dark streets keep their black fog. */
+static int VolFog_DaylightStreet(void)
+{
+    return g_Map.isExterior && !VolFog_Dark();
+}
+
 void Pc_VolFog_FrameUpdate(void)
 {
     extern int     g_PcWorldDrawnThisFrame;
@@ -210,9 +239,11 @@ void Pc_VolFog_FrameUpdate(void)
     float          dt = (float)g_DeltaTime / 4096.0f;
     int            n = 0, i;
 
-    g_PsyX_VolFog        = g_PcConfig.volFog;
-    g_PsyX_VolFogDensity = g_PcConfig.volFogDensity;
-    if (!g_PcConfig.volFog || !PsyX_VolFog_Supported() || g_GameWork.gameState != GameState_InGame ||
+    g_PsyX_VolFog         = g_PcConfig.volFog && VolFog_WantedHere();
+    g_PsyX_VolFogDensity  = g_PcConfig.volFogDensity;
+    g_PsyX_VolFogTakeover = g_PsyX_VolFog && VolFog_DaylightStreet() && g_PsyX_FogStrength < 1.0f &&
+                            g_PcConfig.worldVisibility;
+    if (!g_PsyX_VolFog || !PsyX_VolFog_Supported() || g_GameWork.gameState != GameState_InGame ||
         !g_PcWorldDrawnThisFrame || !VolFog_ViewToWorld(m))
     {
         memset(s_prevValid, 0, sizeof(s_prevValid));

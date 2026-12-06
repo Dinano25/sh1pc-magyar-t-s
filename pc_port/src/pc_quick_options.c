@@ -79,7 +79,8 @@ enum { QO_X_SHADOW = 0, QO_X_SPEAKERS, QO_X_BGM, QO_X_SFX,
        QO_X_LINEGAP, QO_X_CHARALIGHT, QO_X_PPLIGHT, QO_X_HEROLIGHT, QO_X_HEROLIGHTFL, QO_X_FACEANIM,
        QO_X_CROSSHAIRMELEE, QO_X_AUTORELOAD, QO_X_WORLDVIS, QO_X_FLASHAIM,
        QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW,
-       QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS, QO_X_LETTERBOX };
+       QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS, QO_X_LETTERBOX,
+       QO_X_VOLFOGIN, QO_X_VOLFOGNIGHT };
 extern const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz);
 extern void        PcOpt_QuickExtraAdjust(int which, int dir);
 extern void        PcOpt_QuickViewReset(int mode);
@@ -151,6 +152,8 @@ static const QoRowDef s_pageGfx1b[] = {
     { ROW_EXTRA, NULL, QO_X_WORLDVIS,       "World Visibility" },  /* fog below 1.0 only: qo_gfx1b_page */
     { ROW_EXTRA, NULL, QO_X_VOLFOG,         "Volumetric Fog" },  /* where it can run: qo_gfx1b_page */
     { ROW_EXTRA, NULL, QO_X_VOLFOGDENS,     "Volumetric Fog Density" },
+    { ROW_EXTRA, NULL, QO_X_VOLFOGIN,       "Volumetric Fog Indoors" },  /* fog on only: qo_gfx1b_page */
+    { ROW_EXTRA, NULL, QO_X_VOLFOGNIGHT,    "Volumetric Fog at Night" },
     { ROW_OPT,   "bullet_decals",        0, NULL },
     { ROW_OPT,   "hd_font",              0, NULL },
     { ROW_OPT,   "builtin_hires",        0, "Load Built-in Materials" },
@@ -435,14 +438,16 @@ static const QoRowDef* qo_cheat_page(int cpage, int actions, int* count)
 
 /* World Visibility only exists below fog 1.0, where the fog plane no longer
  * ends the view, and the volumetric fog only where the renderer can draw it,
- * so the page drops those rows otherwise. */
+ * so the page drops those rows otherwise. Where the fog goes beyond the
+ * daytime streets (indoors, dark maps) only matters with it on. */
 static const QoRowDef* qo_gfx1b_page(int* count)
 {
     static QoRowDef s_rows[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
     static int      s_lastShape = -1;
     const int       wv    = g_PcConfig.fogStrength < 1.0f;
     const int       vf    = SH_VOLFOG && PsyX_VolFog_Supported();
-    const int       shape = wv | (vf << 1);
+    const int       vfOn  = vf && g_PcConfig.volFog;
+    const int       shape = wv | (vf << 1) | (vfOn << 2);
     int             i, n = 0;
 
     for (i = 0; i < (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])); i++)
@@ -452,6 +457,8 @@ static const QoRowDef* qo_gfx1b_page(int* count)
         if (r->kind == ROW_EXTRA && r->extra == QO_X_WORLDVIS && !wv)
             continue;
         if (r->kind == ROW_EXTRA && (r->extra == QO_X_VOLFOG || r->extra == QO_X_VOLFOGDENS) && !vf)
+            continue;
+        if (r->kind == ROW_EXTRA && (r->extra == QO_X_VOLFOGIN || r->extra == QO_X_VOLFOGNIGHT) && !vfOn)
             continue;
         s_rows[n++] = *r;
     }
