@@ -81,6 +81,8 @@ static s32   s_groundX[GROUND_N * GROUND_N], s_groundZ[GROUND_N * GROUND_N];
 static u8    s_groundState[GROUND_N * GROUND_N]; /* 0 unknown, 1 ground, 2 none yet */
 static s32   s_groundMap = -1;
 static int   s_groundTick;
+static float s_lastCenter[3];
+static int   s_running;
 
 static int VolFog_Wrap(int i)
 {
@@ -202,36 +204,26 @@ static int VolFog_ViewToWorld(float m[12])
     return 1;
 }
 
-/* The fog is for the daytime streets; indoors and the streets where the map
- * fogs to black each have their own setting. Indoors is the cell under Harry
- * (Pc_PlayerOutdoors), so the cafe and the Levin house, hosted inside street
- * maps, count as indoors. */
+/* Where the fog runs, and how thick, goes by the light, not by indoors or out:
+ * - lit places (the streets by day, a lit interior such as the police
+ *   station): Volumetric Fog, at its intensity, standing in for the game's
+ *   fog there (switched off); a lit interior also needs vol_fog_indoor (on by
+ *   default, console only);
+ * - dark places (the town at night, any room the flashlight is needed in):
+ *   Volumetric Fog at Night, off by default, at its own intensity, where 100%
+ *   is a tenth of the lit fog's thickness. There the game's black fog is the
+ *   darkness itself and stays: without it the distance it hides would show.
+ * Indoors is the cell under Harry (Pc_PlayerOutdoors), so the cafe and the
+ * Levin house, hosted inside street maps, count as indoors. */
 extern float g_PsyX_FogColor[3];
 extern int   g_PsxUsePgxp;
 extern int   Pc_PlayerOutdoors(void);
 
+#define VOLFOG_NIGHT_SCALE 0.1f
+
 static int VolFog_Dark(void)
 {
     return (g_PsyX_FogColor[0] + g_PsyX_FogColor[1] + g_PsyX_FogColor[2]) / 3.0f < 0.12f;
-}
-
-static int VolFog_WantedHere(void)
-{
-    if (!Pc_PlayerOutdoors())
-        return g_PcConfig.volFogIndoor;
-    if (VolFog_Dark())
-        return g_PcConfig.volFogNight;
-    return 1;
-}
-
-/* With World Visibility Full the fog stands in for the game's own on the
- * daylight streets, at any fog strength: the town is drawn, the game's fog is
- * switched off, and the fog strength sets how thick the haze is that runs on
- * past the grid. The dark streets keep their black fog. It needs the depth
- * PGXP keeps (the fog's pass); without it the game's fog stays. */
-static int VolFog_DaylightStreet(void)
-{
-    return Pc_PlayerOutdoors() && !VolFog_Dark();
 }
 
 void Pc_VolFog_FrameUpdate(void)
@@ -242,14 +234,19 @@ void Pc_VolFog_FrameUpdate(void)
     float          dt = (float)g_DeltaTime / 4096.0f;
     int            n = 0, i;
 
-    g_PsyX_VolFog         = g_PcConfig.volFog && VolFog_WantedHere();
-    g_PsyX_VolFogDensity  = g_PcConfig.volFogDensity;
-    g_PsyX_VolFogTakeover = g_PsyX_VolFog && PsyX_VolFog_Supported() && g_PsxUsePgxp && VolFog_DaylightStreet() &&
-                            g_PcConfig.worldVisibility;
+    {
+        const int dark = VolFog_Dark();
+
+        g_PsyX_VolFog         = g_PcConfig.volFog &&
+                                (dark ? g_PcConfig.volFogNight : (g_PcConfig.volFogIndoor || Pc_PlayerOutdoors()));
+        g_PsyX_VolFogDensity  = dark ? g_PcConfig.volFogNightDensity * VOLFOG_NIGHT_SCALE : g_PcConfig.volFogDensity;
+        g_PsyX_VolFogTakeover = g_PsyX_VolFog && !dark && PsyX_VolFog_Supported() && g_PsxUsePgxp;
+    }
     if (!g_PsyX_VolFog || !PsyX_VolFog_Supported() || g_GameWork.gameState != GameState_InGame ||
         !g_PcWorldDrawnThisFrame || !VolFog_ViewToWorld(m))
     {
         memset(s_prevValid, 0, sizeof(s_prevValid));
+        s_running = 0;
         return;
     }
 
@@ -257,6 +254,22 @@ void Pc_VolFog_FrameUpdate(void)
                 VolFog_Radius(&g_SysWork.playerWork.player), dt,
                 &bodies[n++]);
     memcpy(center, bodies[0].pos, sizeof(center));
+    /* A room change moves Harry metres in a frame, often onto ground the last
+     * room used at another height (another floor, an interior laid over the
+     * street). The floor map kept the old heights and the grid the old fog,
+     * and the last room stood in the haze as a silhouette: both start over,
+     * as they do when the fog comes back after being off. */
+    {
+        const float dx = center[0] - s_lastCenter[0], dy = center[1] - s_lastCenter[1], dz = center[2] - s_lastCenter[2];
+
+        if (!s_running || dx * dx + dz * dz > 9.0f || dy * dy > 2.25f)
+        {
+            memset(s_groundState, 0, sizeof(s_groundState));
+            PsyX_VolFog_Reset();
+        }
+        memcpy(s_lastCenter, center, sizeof(s_lastCenter));
+        s_running = 1;
+    }
     VolFog_Ground(center);
     for (i = 0; i < NPC_COUNT_MAX; i++)
     {

@@ -335,8 +335,9 @@ typedef struct {
     int shadowMapSize;       /* flashlight shadow-map resolution, 256..8192 (config key: shadow_resolution); default 1024 */
     int volFog;              /* 1 = volumetric fog: a moving fog layer near the camera that characters push aside and the flashlight lights (config key: vol_fog); default 0, on in the High presets and up. Native OpenGL only */
     float volFogDensity;     /* how thick that fog is, 0.1..3 (config key: vol_fog_density); default 1 */
-    int volFogIndoor;        /* 1 = the volumetric fog indoors too (config key: vol_fog_indoor); default 0, no preset turns it on */
-    int volFogNight;         /* 1 = the volumetric fog outdoors where the map fogs to black (config key: vol_fog_night); default 0 */
+    int volFogIndoor;        /* 1 = the volumetric fog in lit interiors too (config key: vol_fog_indoor); default 1, console VFINDOOR only */
+    int volFogNight;         /* 1 = the volumetric fog in dark places, where the map fogs to black (config key: vol_fog_night); default 0 */
+    float volFogNightDensity;/* its thickness there, 0.1..3, 1 = a tenth of the lit fog's (config key: vol_fog_night_density); default 1 */
     int rayTracing;          /* 1 = ray tracing on: the rt_* effects below apply only under it (config key: ray_tracing); default 0. A config with an effect on and no such key is read as on */
     int rtShadows;           /* 1 = ray-traced flashlight shadows in place of the shadow map, where the renderer and GPU can (config key: rt_shadows); default 0 */
     int rtReflections;       /* 1 = ray-traced reflections on the surfaces gamedata/rt_materials.txt names (config key: rt_reflections); default 0 */

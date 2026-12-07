@@ -929,7 +929,7 @@ enum { QO_X_SHADOW = 0, QO_X_SPEAKERS, QO_X_BGM, QO_X_SFX,
        QO_X_CROSSHAIRMELEE, QO_X_AUTORELOAD, QO_X_WORLDVIS, QO_X_FLASHAIM,
        QO_X_PRESET, QO_X_SDITHER, QO_X_CFGMODE, QO_X_RES, QO_X_BUTTONSPRINT, QO_X_PGXPSNOW,
        QO_X_RTDENOISE, QO_X_VOLFOG, QO_X_VOLFOGDENS, QO_X_LETTERBOX,
-       QO_X_VOLFOGIN, QO_X_VOLFOGNIGHT };
+       QO_X_VOLFOGIN, QO_X_VOLFOGNIGHT, QO_X_VOLFOGNDENS };
 
 /* display_aspect = crt puts the picture on (4:3 x trim), so one framebuffer
  * pixel lands on screen this many times wider than tall at trim 1.0. It is the
@@ -1068,8 +1068,9 @@ const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz)
         return Pc_LangQuickMenu(g_PcConfig.rtDenoise ? "On" : "Off");
     case QO_X_VOLFOG:
         return Pc_LangQuickMenu(g_PcConfig.volFog ? "On" : "Off");
-    case QO_X_VOLFOGIN:
-        return Pc_LangQuickMenu(g_PcConfig.volFogIndoor ? "On" : "Off");
+    case QO_X_VOLFOGNDENS:
+        snprintf(buf, bufsz, "%d%%", (int)(g_PcConfig.volFogNightDensity * 100.0f + 0.5f));
+        return buf;
     case QO_X_VOLFOGNIGHT:
         return Pc_LangQuickMenu(g_PcConfig.volFogNight ? "On" : "Off");
     /* Marked "(off)" while the fog is off, like Dream Blur Strength. */
@@ -1629,11 +1630,17 @@ void PcOpt_QuickExtraAdjust(int which, int dir)
         PcConfig_SaveKeyValue("vol_fog", g_PcConfig.volFog ? "1" : "0");
         Sd_PlaySfx(Sfx_MenuMove, 0, 64);
         break;
-    case QO_X_VOLFOGIN:
-        g_PcConfig.volFogIndoor = !g_PcConfig.volFogIndoor;
-        PcConfig_SaveKeyValue("vol_fog_indoor", g_PcConfig.volFogIndoor ? "1" : "0");
+    case QO_X_VOLFOGNDENS: {
+        char  b[16];
+        float v = g_PcConfig.volFogNightDensity + (float)dir * 0.1f;
+
+        v = (float)(int)(v * 10.0f + 0.5f) / 10.0f;
+        g_PcConfig.volFogNightDensity = (v < 0.1f) ? 0.1f : ((v > 3.0f) ? 3.0f : v);
+        snprintf(b, sizeof(b), "%.2f", g_PcConfig.volFogNightDensity);
+        PcConfig_SaveKeyValue("vol_fog_night_density", b);
         Sd_PlaySfx(Sfx_MenuMove, 0, 64);
         break;
+    }
     case QO_X_VOLFOGNIGHT:
         g_PcConfig.volFogNight = !g_PcConfig.volFogNight;
         PcConfig_SaveKeyValue("vol_fog_night", g_PcConfig.volFogNight ? "1" : "0");

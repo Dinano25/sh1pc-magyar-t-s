@@ -130,8 +130,9 @@ s_PcConfig g_PcConfig = {
     .shadowMapSize           = 1024,
     .volFog                  = 0,
     .volFogDensity           = 1.0f,
-    .volFogIndoor            = 0,
+    .volFogIndoor            = 1,
     .volFogNight             = 0,
+    .volFogNightDensity      = 1.0f,
     .rayTracing              = 0,
     .rtShadows               = 0,
     .rtReflections           = 0,
@@ -1498,6 +1499,11 @@ else if (strcmp(key, "enable_plugins") == 0)
         {
             g_PcConfig.volFogNight = atoi(value) ? 1 : 0;
         }
+        else if (strcmp(key, "vol_fog_night_density") == 0)
+        {
+            float v = (float)atof(value);
+            g_PcConfig.volFogNightDensity = (v < 0.1f) ? 0.1f : ((v > 3.0f) ? 3.0f : v);
+        }
         else if (strcmp(key, "vol_fog_density") == 0)
         {
             float v = (float)atof(value);
@@ -2150,6 +2156,7 @@ int PcConfig_SimplePresetDetect(void)
             g_PcConfig.bulletDecals != v.decals || (g_PcConfig.preloadChunks != 0) != v.preload ||
             g_PcConfig.fogStrength > v.fog + 0.005f || g_PcConfig.fogStrength < v.fog - 0.005f ||
             (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors)) ||
+            (v.volFog && !v.town && g_PcConfig.worldVisibility) ||
             (g_PcConfig.perPixelLighting != 0) != v.pplight || (g_PcConfig.charaPerPixelLight != 0) != v.charaPp ||
             (g_PcConfig.volFog != 0) != v.volFog ||
             (v.hero >= 0 && g_PcConfig.heroLight != v.hero) ||
@@ -2236,6 +2243,10 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.wholeMapExteriors  = v.town ? 1 : d->wholeMapExteriors;
     if (v.town)
         g_PcConfig.worldVisibility = 1;
+    /* High and RT High: the fog stands in for the game's, the town is not
+     * drawn past it; that is Ultra's. */
+    else if (v.volFog)
+        g_PcConfig.worldVisibility = 0;
     if (p != PC_SIMPLE_ORIGINAL)
     {
         g_PcConfig.widescreenMode = 1;
@@ -2279,6 +2290,8 @@ void PcConfig_SimplePresetApply(int p)
         PRESET_KEY("hero_light",       g_PcConfig.heroLight);
     if (v.town)
         PRESET_KEY("world_visibility", 1);
+    else if (v.volFog)
+        PRESET_KEY("world_visibility", 0);
     if (p != PC_SIMPLE_ORIGINAL)
     {
         PRESET_KEY("widescreen_mode", 1);

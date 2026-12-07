@@ -28,36 +28,41 @@ Harry with a soft, flickering glow.
 
 | Where | How |
 |---|---|
-| Presets | on in **High Quality**, **Ultra Quality**, **RT High** and **RT Ultra** (streets by day only) |
-| Quick menu | **Graphics 2** page (Advanced): **Volumetric Fog**, **Volumetric Fog Density**; with the fog on, also **Volumetric Fog Indoors** and **Volumetric Fog at Night** |
-| `config.cfg` | `vol_fog = 1`, `vol_fog_density = 1.0`, `vol_fog_indoor = 0`, `vol_fog_night = 0` |
+| Presets | on in **High Quality**, **Ultra Quality**, **RT High** and **RT Ultra**; the Ultra ones also turn on **World Visibility** |
+| Quick menu | **Graphics 2** page (Advanced): **Volumetric Fog**, **Volumetric Fog Intensity**; with the fog on, also **Volumetric Fog at Night**, and with that on, **Night Fog Intensity** |
+| `config.cfg` | `vol_fog = 1`, `vol_fog_density = 1.0`, `vol_fog_night = 0`, `vol_fog_night_density = 1.0` |
+| Console | `VFINDOOR 0` / `VFINDOOR 1`: the fog in lit interiors |
 
 | Key | Default | Meaning |
 |---|---|---|
-| `vol_fog` | 0 | 1 = the fog is drawn on the streets by day |
-| `vol_fog_density` | 1.0 | how thick it is, 0.1 to 3 |
-| `vol_fog_indoor` | 0 | 1 = indoors too |
-| `vol_fog_night` | 0 | 1 = on the streets where the map fogs to black too (the night town, the late game) |
+| `vol_fog` | 0 | 1 = the fog is drawn in lit places |
+| `vol_fog_density` | 1.0 | its intensity there, 0.1 to 3 |
+| `vol_fog_indoor` | 1 | 0 = not in lit interiors (console only) |
+| `vol_fog_night` | 0 | 1 = in dark places too |
+| `vol_fog_night_density` | 1.0 | its intensity there, 0.1 to 3; 1.0 is a tenth of the lit fog's thickness |
 
-Indoors means the map is an interior. A house entered from a street map (the
-Levin house) counts as the street. No preset turns on the indoor or night
-settings.
+Where the fog runs goes by the light, not by indoors or out:
+
+- **Lit places** are the streets by day and the interiors with light of their
+  own, such as the police station and the cafe. There the fog takes the place
+  of the game's own fog, which is switched off, so **Volumetric Fog
+  Intensity** is the one control for how thick the air is and how far you
+  see. At 1.0 about a third of the light is gone over 4 m and almost all of it
+  by 25 m.
+- **Dark places** are the town at night and every room the flashlight is
+  needed in. The fog there is a separate setting, off by default, with its own
+  intensity. The game's black fog stays in dark places: it is the darkness
+  itself, and without it what the dark hides in the distance would show.
+
+A house entered from a street map (the cafe, the Levin house) counts as an
+interior. **World Visibility** at **Full** draws the whole town in lit
+places, behind the fog; off, the game's own draw distance applies, as in the
+High presets.
 
 It needs the native OpenGL renderer (`renderer = gl`). On the other renderers,
 on phones and in browsers the setting does nothing and the quick menu leaves the
-rows out. The full effect described here needs PGXP (`use_pgxp = 1`, on in
-those presets); without it a simpler version is drawn (see below).
-
-## In place of the game's fog
-
-With the game's fog lowered below 1.0 and **World Visibility** at **Full**
-(the whole town drawn), on the streets by day the volumetric fog takes over
-from the game's own: the game's fog is switched off and the haze runs on past
-the grid, evenly, as far as the eye goes, with the sky fully fogged. How far
-you can see is then set by **Volumetric Fog Density**: at 1.0 about a third of
-the light is gone over 4 m and almost all of it by 25 m. Lower it to see
-further down the street. This needs PGXP; without it the game's fog stays. The
-dark streets and interiors keep the game's fog.
+rows out. The full effect needs PGXP (`use_pgxp = 1`, on in those presets);
+without it a simpler version is drawn on top of the game's fog (see below).
 
 ## How it works
 
@@ -95,6 +100,8 @@ The fog's shaders are built at start-up when the setting is on.
 
 ## Limits
 
+- A room change starts the fog over: it settles back to its resting haze
+  around the new room in a moment.
 - Where the game has no ground loaded yet (far parts of the map, the inside of
   a building seen from the street), the fog's floor is the height Harry stands
   at until the ground loads.
