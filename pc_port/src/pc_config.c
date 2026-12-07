@@ -2060,9 +2060,11 @@ static void PcConfig_SimplePresetValues(int p, SimplePreset* v)
     /* The whole map loaded up front: every preset where there is the memory
      * for it; on a phone or in a browser only from Normal up. */
     v->preload = PC_SIMPLE_IN_GAME_ONLY ? (p >= PC_SIMPLE_NORMAL) : 1;
-    /* Ultra thins the fog and draws the whole town through it. */
+    /* Ultra draws the whole town. Where the volumetric fog can stand in for
+     * the game's fog it does, at fog 1.0; without it Ultra thins the game's
+     * fog instead, as nothing past 1.0 would show. */
     v->town = (p >= PC_SIMPLE_ULTRA);
-    v->fog  = v->town ? 0.95f : d->fogStrength;
+    v->fog  = (v->town && !SH_VOLFOG) ? 0.95f : d->fogStrength;
 
     if (p == PC_SIMPLE_ORIGINAL)
     {

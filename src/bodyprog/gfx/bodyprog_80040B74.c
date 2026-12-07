@@ -2134,9 +2134,20 @@ static int Pc_WholeMapCellOutdoor(s32 cellX, s32 cellZ)
     return s_pcCellOutdoor[cellZ + 8][cellX + 8];
 }
 
-int Pc_WholeMapEnabled(void)
+/* World Visibility has something to show below fog 1.0, where the game's
+ * fog no longer ends the view, and wherever the volumetric fog stands in for
+ * that fog (a daylight street with it on), at any fog strength: there the fog
+ * strength only sets how thick its haze is. */
+static int Pc_WorldVisOn(void)
 {
     extern float g_PsyX_FogStrength;
+    extern int   g_PsyX_VolFogTakeover;
+
+    return g_PcConfig.worldVisibility && (g_PsyX_FogStrength < 1.0f || g_PsyX_VolFogTakeover);
+}
+
+int Pc_WholeMapEnabled(void)
+{
     extern int   g_PsxUsePgxp;
 
     /* The far band is depth-tested on PGXP's per-vertex view depth; without
@@ -2148,7 +2159,7 @@ int Pc_WholeMapEnabled(void)
      * Nothing far off is lit enough to see, and drawing the whole town there
      * still costs as much as in daylight. */
     if (g_PcConfig.wholeMapExteriors == 2)
-        return g_PsyX_FogStrength < 1.0f && g_PcConfig.worldVisibility &&
+        return Pc_WorldVisOn() &&
                (g_WorldEnvWork.fog.color.r >= 40 || g_WorldEnvWork.fog.color.g >= 40 ||
                 g_WorldEnvWork.fog.color.b >= 40);
     return g_PcConfig.wholeMapExteriors != 0;
@@ -2156,9 +2167,7 @@ int Pc_WholeMapEnabled(void)
 
 int Pc_WorldVisCap(int stock)
 {
-    extern float g_PsyX_FogStrength;
-
-    if (g_PsyX_FogStrength >= 1.0f || !g_PcConfig.worldVisibility || stock <= 0)
+    if (!Pc_WorldVisOn() || stock <= 0)
         return stock;
     return 0x7FFFFFFF;
 }

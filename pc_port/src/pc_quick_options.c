@@ -437,15 +437,16 @@ static const QoRowDef* qo_cheat_page(int cpage, int actions, int* count)
 }
 
 /* World Visibility only exists below fog 1.0, where the fog plane no longer
- * ends the view, and the volumetric fog only where the renderer can draw it,
+ * ends the view, or where the volumetric fog can stand in for that fog (then
+ * at any strength), and the volumetric fog only where the renderer can draw it,
  * so the page drops those rows otherwise. Where the fog goes beyond the
  * daytime streets (indoors, dark maps) only matters with it on. */
 static const QoRowDef* qo_gfx1b_page(int* count)
 {
     static QoRowDef s_rows[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
     static int      s_lastShape = -1;
-    const int       wv    = g_PcConfig.fogStrength < 1.0f;
     const int       vf    = SH_VOLFOG && PsyX_VolFog_Supported();
+    const int       wv    = g_PcConfig.fogStrength < 1.0f || vf;
     const int       vfOn  = vf && g_PcConfig.volFog;
     const int       shape = wv | (vf << 1) | (vfOn << 2);
     int             i, n = 0;

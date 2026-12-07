@@ -203,11 +203,12 @@ static int VolFog_ViewToWorld(float m[12])
 }
 
 /* The fog is for the daytime streets; indoors and the streets where the map
- * fogs to black each have their own setting. Indoors is the map's own
- * exterior flag: interiors hosted inside a street map count as streets. */
-extern s_MapTerrain g_Map;
-extern float        g_PsyX_FogColor[3];
-extern float        g_PsyX_FogStrength;
+ * fogs to black each have their own setting. Indoors is the cell under Harry
+ * (Pc_PlayerOutdoors), so the cafe and the Levin house, hosted inside street
+ * maps, count as indoors. */
+extern float g_PsyX_FogColor[3];
+extern int   g_PsxUsePgxp;
+extern int   Pc_PlayerOutdoors(void);
 
 static int VolFog_Dark(void)
 {
@@ -216,19 +217,21 @@ static int VolFog_Dark(void)
 
 static int VolFog_WantedHere(void)
 {
-    if (!g_Map.isExterior)
+    if (!Pc_PlayerOutdoors())
         return g_PcConfig.volFogIndoor;
     if (VolFog_Dark())
         return g_PcConfig.volFogNight;
     return 1;
 }
 
-/* With the whole town drawn (fog below 1, World Visibility Full) the fog
- * stands in for the game's own there, at its own density: by day only, as the
- * dark streets keep their black fog. */
+/* With World Visibility Full the fog stands in for the game's own on the
+ * daylight streets, at any fog strength: the town is drawn, the game's fog is
+ * switched off, and the fog strength sets how thick the haze is that runs on
+ * past the grid. The dark streets keep their black fog. It needs the depth
+ * PGXP keeps (the fog's pass); without it the game's fog stays. */
 static int VolFog_DaylightStreet(void)
 {
-    return g_Map.isExterior && !VolFog_Dark();
+    return Pc_PlayerOutdoors() && !VolFog_Dark();
 }
 
 void Pc_VolFog_FrameUpdate(void)
@@ -241,7 +244,7 @@ void Pc_VolFog_FrameUpdate(void)
 
     g_PsyX_VolFog         = g_PcConfig.volFog && VolFog_WantedHere();
     g_PsyX_VolFogDensity  = g_PcConfig.volFogDensity;
-    g_PsyX_VolFogTakeover = g_PsyX_VolFog && VolFog_DaylightStreet() && g_PsyX_FogStrength < 1.0f &&
+    g_PsyX_VolFogTakeover = g_PsyX_VolFog && PsyX_VolFog_Supported() && g_PsxUsePgxp && VolFog_DaylightStreet() &&
                             g_PcConfig.worldVisibility;
     if (!g_PsyX_VolFog || !PsyX_VolFog_Supported() || g_GameWork.gameState != GameState_InGame ||
         !g_PcWorldDrawnThisFrame || !VolFog_ViewToWorld(m))
