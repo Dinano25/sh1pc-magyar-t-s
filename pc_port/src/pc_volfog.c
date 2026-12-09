@@ -206,9 +206,12 @@ static int VolFog_ViewToWorld(float m[12])
 
 /* Where the fog runs, and how thick, goes by the light, not by indoors or out:
  * - lit places (the streets by day, a lit interior such as the police
- *   station): Volumetric Fog, at its intensity. With World Visibility on it
- *   stands in for the game's fog (switched off); with it off the game's fog
- *   stays and the volumetric fog lies on top. A lit interior also needs
+ *   station): Volumetric Fog, at its intensity, standing in for the game's
+ *   fog (switched off). On a street that needs World Visibility on; with it
+ *   off the game's fog stays there and the volumetric fog lies on top. A lit
+ *   interior always switches it off: both together read far too thick in a
+ *   room (the Levin house), and the volumetric fog alone at 100% looks like
+ *   the original fog there. A lit interior also needs
  *   vol_fog_indoor (on by default, console only);
  * - dark places (the town at night, any room the flashlight is needed in):
  *   Volumetric Fog at Night, off by default, at its own intensity, where 100%
@@ -241,8 +244,8 @@ void Pc_VolFog_FrameUpdate(void)
         g_PsyX_VolFog         = g_PcConfig.volFog &&
                                 (dark ? g_PcConfig.volFogNight : (g_PcConfig.volFogIndoor || Pc_PlayerOutdoors()));
         g_PsyX_VolFogDensity  = dark ? g_PcConfig.volFogNightDensity * VOLFOG_NIGHT_SCALE : g_PcConfig.volFogDensity;
-        g_PsyX_VolFogTakeover = g_PsyX_VolFog && !dark && g_PcConfig.worldVisibility && PsyX_VolFog_Supported() &&
-                                g_PsxUsePgxp;
+        g_PsyX_VolFogTakeover = g_PsyX_VolFog && !dark && (g_PcConfig.worldVisibility || !Pc_PlayerOutdoors()) &&
+                                PsyX_VolFog_Supported() && g_PsxUsePgxp;
     }
     if (!g_PsyX_VolFog || !PsyX_VolFog_Supported() || g_GameWork.gameState != GameState_InGame ||
         !g_PcWorldDrawnThisFrame || !VolFog_ViewToWorld(m))
