@@ -148,7 +148,7 @@ static const QoRowDef s_pageGfx1b[] = {
     { ROW_OPT,   "weather_sim_hz",       0, NULL },  /* Weather_Rate: 30 or 60 Hz */
     { ROW_OPT,   "post_process",         0, NULL },
     { ROW_OPT,   "tonemap",              0, NULL },
-    { ROW_OPT,   "fog_strength",         0, NULL },
+    { ROW_OPT,   "fog_strength",         0, "Original Fog Strength" },
     { ROW_EXTRA, NULL, QO_X_WORLDVIS,       "World Visibility" },  /* fog below 1.0 only: qo_gfx1b_page */
     { ROW_EXTRA, NULL, QO_X_VOLFOG,         "Volumetric Fog" },  /* where it can run: qo_gfx1b_page */
     { ROW_EXTRA, NULL, QO_X_VOLFOGDENS,     "Volumetric Fog Intensity" },
@@ -174,6 +174,19 @@ static const QoRowDef s_pageGfxSimple[] = {
     { ROW_OPT,   "post_process",         0, NULL },
     { ROW_OPT,   "tonemap",              0, NULL },
     { ROW_EXTRA, NULL, QO_X_FACEANIM,       "Character Face Animation (WIP)" },
+    QO_NAV_ROW,
+    QO_CLOSE_ROW,
+};
+
+/* Simple mode's second graphics page: the fog, which the presets set but
+ * leave the player to change. */
+static const QoRowDef s_pageFogSimple[] = {
+    { ROW_OPT,   "fog_strength",         0, "Original Fog Strength" },
+    { ROW_EXTRA, NULL, QO_X_WORLDVIS,       "World Visibility" },
+    { ROW_EXTRA, NULL, QO_X_VOLFOG,         "Volumetric Fog" },
+    { ROW_EXTRA, NULL, QO_X_VOLFOGDENS,     "Volumetric Fog Intensity" },
+    { ROW_EXTRA, NULL, QO_X_VOLFOGNIGHT,    "Volumetric Fog at Night" },
+    { ROW_EXTRA, NULL, QO_X_VOLFOGNDENS,    "Night Fog Intensity" },
     QO_NAV_ROW,
     QO_CLOSE_ROW,
 };
@@ -441,9 +454,8 @@ static const QoRowDef* qo_cheat_page(int cpage, int actions, int* count)
  * at any strength), and the volumetric fog only where the renderer can draw it,
  * so the page drops those rows otherwise. Where the fog goes beyond the
  * daytime streets (indoors, dark maps) only matters with it on. */
-static const QoRowDef* qo_gfx1b_page(int* count)
+static const QoRowDef* qo_fog_rows(const QoRowDef* src, int srcCount, QoRowDef* s_rows, int* count)
 {
-    static QoRowDef s_rows[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
     static int      s_lastShape = -1;
     const int       vf    = SH_VOLFOG && PsyX_VolFog_Supported();
     const int       wv    = g_PcConfig.fogStrength < 1.0f || vf;
@@ -451,9 +463,9 @@ static const QoRowDef* qo_gfx1b_page(int* count)
     const int       shape = wv | (vf << 1) | (vfOn << 2) | ((g_PcConfig.volFogNight != 0) << 3);
     int             i, n = 0;
 
-    for (i = 0; i < (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])); i++)
+    for (i = 0; i < srcCount; i++)
     {
-        const QoRowDef* r = &s_pageGfx1b[i];
+        const QoRowDef* r = &src[i];
 
         if (r->kind == ROW_EXTRA && r->extra == QO_X_WORLDVIS && !wv)
             continue;
@@ -472,6 +484,16 @@ static const QoRowDef* qo_gfx1b_page(int* count)
     }
     *count = n;
     return s_rows;
+}
+
+static const QoRowDef* qo_gfx1b_page(int* count)
+{
+    static QoRowDef s_rows[sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])];
+    static QoRowDef s_simple[sizeof(s_pageFogSimple) / sizeof(s_pageFogSimple[0])];
+
+    if (g_PcConfig.simpleMode)
+        return qo_fog_rows(s_pageFogSimple, (int)(sizeof(s_pageFogSimple) / sizeof(s_pageFogSimple[0])), s_simple, count);
+    return qo_fog_rows(s_pageGfx1b, (int)(sizeof(s_pageGfx1b) / sizeof(s_pageGfx1b[0])), s_rows, count);
 }
 
 /* PGXP Affects Snow means nothing with PGXP off, so the page drops the row then. */
@@ -545,7 +567,7 @@ static int qo_page_step(int page, int dir)
 {
     do
         page = (page + dir + QO_PAGES) % QO_PAGES;
-    while ((g_PcConfig.simpleMode && (page == QO_PG_GFX1B || page == QO_PG_GFX2 || page == QO_PG_RT)) ||
+    while ((g_PcConfig.simpleMode && (page == QO_PG_GFX2 || page == QO_PG_RT)) ||
            (page == QO_PG_RT && !Pc_Rt_Available()));
     return page;
 }

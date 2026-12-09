@@ -213,21 +213,24 @@ static int VolFog_ViewToWorld(float m[12])
  *   room (the Levin house), and the volumetric fog alone at 100% looks like
  *   the original fog there. A lit interior also needs
  *   vol_fog_indoor (on by default, console only);
- * - dark places (the town at night, any room the flashlight is needed in):
- *   Volumetric Fog at Night, off by default, at its own intensity, where 100%
+ * - dark places, which are the rooms the game itself lets the flashlight be
+ *   used in (the town at night, the school, the infirmary): Volumetric Fog at
+ *   Night, off by default, at its own intensity, where 100%
  *   is a tenth of the lit fog's thickness. There the game's black fog is the
  *   darkness itself and stays: without it the distance it hides would show.
  * Indoors is the cell under Harry (Pc_PlayerOutdoors), so the cafe and the
  * Levin house, hosted inside street maps, count as indoors. */
-extern float g_PsyX_FogColor[3];
 extern int   g_PsxUsePgxp;
 extern int   Pc_PlayerOutdoors(void);
 
 #define VOLFOG_NIGHT_SCALE 0.1f
 
+/* The game's own answer, from the room's lighting presets before the
+ * daytime_flashlight option touches them: a fog colour test called rooms
+ * such as the infirmary lit, and gave them the daytime fog. */
 static int VolFog_Dark(void)
 {
-    return (g_PsyX_FogColor[0] + g_PsyX_FogColor[1] + g_PsyX_FogColor[2]) / 3.0f < 0.12f;
+    return !g_SysWork.field_2388.isFlashlightUnavailable_16;
 }
 
 void Pc_VolFog_FrameUpdate(void)

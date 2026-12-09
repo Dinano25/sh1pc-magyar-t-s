@@ -518,6 +518,9 @@ public partial class Form1
     private void SimpleApplyPreset(int id)
     {
         foreach (var kv in SimplePresetValues(id)) config.Set(kv.Key, kv.Value);
+        // Not part of the match: the fog in flashlight rooms is the player's to add,
+        // as the original game has none in most of them.
+        config.Set("vol_fog_night", "0");
         // Ray tracing runs beside the native OpenGL renderer only.
         if (SimpleRtLevel(id) > 0) config.Set("renderer", "gl");
         // Not part of the preset's match: the scale stays the player's to change.

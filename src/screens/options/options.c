@@ -281,7 +281,7 @@ static const s_PcOpt PCOPT_S[] = {
     /* 1.1 is the PSX-matched density. Lowering it reveals the extra reach that
      * draw_distance_pct buys, rather than just thinning the haze -- the two are
      * meant to be moved together, since either alone disappoints. */
-    { "Fog_Strength",     NULL, "fog_strength",         NULL, 0, NULL, NULL, 1, PCK_SLIDER, &g_PcConfig.fogStrength,         &g_PsyX_FogStrength,         0.0f, 2.0f, 0.05f },
+    { "Original_Fog",     NULL, "fog_strength",         NULL, 0, NULL, NULL, 1, PCK_SLIDER, &g_PcConfig.fogStrength,         &g_PsyX_FogStrength,         0.0f, 2.0f, 0.05f },
     { "FPS_Limit",        &g_PcConfig.fpsCap,         "fps_cap",          VAL_FPS,   5, LBL_FPS,   NULL, 1, PCK_INT  },
     { "FMV_Movie_Vol",    NULL, "fmv_volume",           NULL, 0, NULL, NULL, 1, PCK_SLIDER, &g_PcConfig.fmvVolume,           &g_PcFmvVolume,             0.0f, 1.0f, 0.05f },
     /* Rain and snow step once per rendered frame at 60, or on the original
@@ -889,6 +889,16 @@ const void* PcOpt_QuickFind(const char* key)
     for (page = 0; page < PCOPT_PAGE_COUNT; page++) {
         const s_PcOpt* tbl = PcOpt_PageByIndex(page, &count);
         for (i = 0; i < count; i++)
+            if (tbl[i].key && strcmp(tbl[i].key, key) == 0)
+                return &tbl[i];
+    }
+    /* Simple mode's pages leave out rows its quick menu still shows (the
+     * fog strength). */
+    for (page = 0; page < PCOPT_ADV_COUNT; page++) {
+        const s_PcOpt* tbl = PCOPT_PAGES_ADV[page].rows;
+        if (tbl == PCOPT_R)
+            continue;
+        for (i = 0; i < PCOPT_PAGES_ADV[page].count; i++)
             if (tbl[i].key && strcmp(tbl[i].key, key) == 0)
                 return &tbl[i];
     }

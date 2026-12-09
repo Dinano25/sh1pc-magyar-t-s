@@ -2226,6 +2226,9 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.shadowMapSize      = v.shadow;
     g_PcConfig.bulletDecals       = v.decals;
     g_PcConfig.volFog             = v.volFog;
+    /* The original game has no fog in most rooms the flashlight is used in
+     * (the infirmary): the fog there is the player's to add. */
+    g_PcConfig.volFogNight        = 0;
     g_PcConfig.rayTracing         = (v.rt != 0);
     g_PcConfig.rtShadows          = (v.rt != 0);
     g_PcConfig.rtReflections      = (v.rt != 0);
@@ -2277,6 +2280,7 @@ void PcConfig_SimplePresetApply(int p)
     PRESET_KEY("shadow_resolution",    g_PcConfig.shadowMapSize);
     PRESET_KEY("bullet_decals",        g_PcConfig.bulletDecals);
     PRESET_KEY("vol_fog",              g_PcConfig.volFog);
+    PRESET_KEY("vol_fog_night",        g_PcConfig.volFogNight);
     PRESET_KEY("ray_tracing",          g_PcConfig.rayTracing);
     PRESET_KEY("rt_shadows",           g_PcConfig.rtShadows);
     PRESET_KEY("rt_reflections",       g_PcConfig.rtReflections);
