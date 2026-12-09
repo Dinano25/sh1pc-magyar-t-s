@@ -323,11 +323,10 @@ add_custom_command(TARGET SilentHillPC POST_BUILD
 # renderer=metal backend (ANGLE's Metal device). make_app.sh moves them into
 # Contents/Frameworks when packaging the app.
 # librashader, for the post-process looks that run RetroArch shader presets
-# (PsyX_rashader.cpp). Optional like ANGLE: the game loads it at run time and
-# keeps the built-in looks without it. Not vendored (15 MB, its own release
-# cadence); drop librashader.dll (Windows) or librashader.dylib (macOS) from
-# https://github.com/SnowflakePowered/librashader/releases into
-# pc_port/librashader/. CI downloads the pinned release itself.
+# (PsyX_rashader.cpp). The game loads it at run time and keeps the built-in
+# looks without it. pc_port/librashader/ holds the pinned release build
+# (librashader-v0.12.0, x86_64 Windows, MPL-2.0: assets/licenses/), committed so
+# a build and every update ship it; the game checks its ABI/API version at load.
 if((WIN32 OR APPLE) AND EXISTS "${CMAKE_SOURCE_DIR}/librashader")
     add_custom_command(TARGET SilentHillPC POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
