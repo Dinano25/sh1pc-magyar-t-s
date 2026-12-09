@@ -2060,16 +2060,16 @@ static void PcConfig_SimplePresetValues(int p, SimplePreset* v)
     v->pplight = (p >= PC_SIMPLE_NORMAL);
     v->charaPp = (p >= PC_SIMPLE_NORMAL);
     v->hero    = (p >= PC_SIMPLE_HIGH) ? 2 : -1;
-    /* Volumetric fog from High up. */
-    v->volFog  = SH_VOLFOG && (p >= PC_SIMPLE_HIGH);
+    /* Volumetric fog from High up, and in every RT preset. */
+    v->volFog  = SH_VOLFOG && (p >= PC_SIMPLE_HIGH || rt != 0);
 
     /* The whole map loaded up front: every preset where there is the memory
      * for it; on a phone or in a browser only from Normal up. */
     v->preload = PC_SIMPLE_IN_GAME_ONLY ? (p >= PC_SIMPLE_NORMAL) : 1;
-    /* Ultra draws the whole town. Where the volumetric fog can stand in for
-     * the game's fog it does, at fog 1.0; without it Ultra thins the game's
-     * fog instead, as nothing past 1.0 would show. */
-    v->town = (p >= PC_SIMPLE_ULTRA);
+    /* Ultra and RT High up draw the whole town. Where the volumetric fog can
+     * stand in for the game's fog it does, at fog 1.0; without it they thin
+     * the game's fog instead, as nothing past 1.0 would show. */
+    v->town = (p >= PC_SIMPLE_ULTRA || rt >= 2);
     v->fog  = (v->town && !SH_VOLFOG) ? 0.95f : d->fogStrength;
 
     if (p == PC_SIMPLE_ORIGINAL)
@@ -2243,8 +2243,8 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.wholeMapExteriors  = v.town ? 1 : d->wholeMapExteriors;
     if (v.town)
         g_PcConfig.worldVisibility = 1;
-    /* High and RT High: the fog stands in for the game's, the town is not
-     * drawn past it; that is Ultra's. */
+    /* High and RT Normal: the volumetric fog lies on the game's fog and the
+     * town is not drawn past it. */
     else if (v.volFog)
         g_PcConfig.worldVisibility = 0;
     if (p != PC_SIMPLE_ORIGINAL)

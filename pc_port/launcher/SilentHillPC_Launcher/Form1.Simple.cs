@@ -424,9 +424,9 @@ public partial class Form1
             v["native_resolution"] = "0"; v["vsync"] = "1"; v["fps_cap"] = "0"; v["use_pgxp"] = "1";
             v["bullet_decals"] = "1"; v["widescreen_mode"] = "1"; v["menu_pillarbox"] = "1";
             v["texture_filter"] = filter[id]; v["msaa"] = msaa[id];
-            if (id >= 4)
+            if (id >= 4 || rt >= 2)
             {
-                // Ultra thins the fog and draws the whole town through it.
+                // Ultra and RT High up thin the fog and draw the whole town through it.
                 v["fog_strength"] = "0.95"; v["whole_map_exteriors"] = "1"; v["world_visibility"] = "1";
             }
             v["flashlight_mode"] = flash[id]; v["shadow_resolution"] = shadow[id];
@@ -438,8 +438,10 @@ public partial class Form1
         v["per_pixel_lighting"]    = id >= 2 ? "1" : "0";
         v["chara_per_pixel_light"] = id >= 2 ? "1" : "0";
         if (id >= 3) v["hero_light"] = "2";
-        // Volumetric fog from High up.
-        v["vol_fog"] = id >= 3 ? "1" : "0";
+        // Volumetric fog from High up and in every RT preset; where the town
+        // is not drawn it lies on the game's fog.
+        v["vol_fog"] = id >= 3 || rt > 0 ? "1" : "0";
+        if (v["vol_fog"] == "1" && !v.ContainsKey("world_visibility")) v["world_visibility"] = "0";
         // Ray-traced shadows, reflections and ambient occlusion: the RT presets.
         // Half size and few rays on RT Normal, the full picture above it.
         // ray_tracing is the switch over the effects (the game's in-game menus).
@@ -498,7 +500,7 @@ public partial class Form1
                 // needs it not switched off.
                 if (kv.Key == "whole_map_exteriors")
                 {
-                    if ((id == 4 || id == 7) && config.Get(kv.Key, "2").Trim() == "0") { same = false; break; }
+                    if ((id == 4 || id == 6 || id == 7) && config.Get(kv.Key, "2").Trim() == "0") { same = false; break; }
                     continue;
                 }
                 // A config from before the switch existed: an effect on was ray tracing on.

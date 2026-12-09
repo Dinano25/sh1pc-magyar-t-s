@@ -2512,6 +2512,10 @@ void Pc_QuickOptions_Draw(void)
 
         if (QO_IS_VALUE_ROW(r->kind))
         {
+            /* Fog Strength does nothing while the volumetric fog stands in for
+             * the game's fog (World Visibility on, a lit place): greyed then. */
+            const float shade = (r->kind == ROW_OPT && r->key && strcmp(r->key, "fog_strength") == 0 &&
+                                 g_PsyX_VolFogTakeover) ? 0.45f : 1.0f;
             qo_row_value(r, txt, (int)sizeof(txt));
             if (s_texValue[i] == 0 || strcmp(txt, s_valueText[i]) != 0)
             {
@@ -2524,11 +2528,11 @@ void Pc_QuickOptions_Draw(void)
                 float lx = rtl ? panelR - pad - (float)s_labelW[i] : panelL + pad;
                 tH = (float)s_labelH[i]; tY = rowMid + tH * 0.5f;
                 qo_quad(s_texLabel[i], NX(lx), NY(tY), NX(lx + s_labelW[i]), NY(tY - tH),
-                        0.92f, 0.92f, 0.95f, dim);
+                        0.92f * shade, 0.92f * shade, 0.95f * shade, dim);
             }
             if (s_texValue[i])
             {
-                float vg = (i == s_sel) ? 1.0f : 0.85f;
+                float vg = ((i == s_sel) ? 1.0f : 0.85f) * shade;
                 float vr = rtl ? panelL + pad : panelR - pad - (float)s_valueW[i];
                 tH = (float)s_valueH[i]; tY = rowMid + tH * 0.5f;
                 qo_quad(s_texValue[i], NX(vr), NY(tY), NX(vr + s_valueW[i]), NY(tY - tH),
