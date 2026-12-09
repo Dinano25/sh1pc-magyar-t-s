@@ -2155,12 +2155,17 @@ int Pc_WholeMapEnabled(void)
      * offers to turn PGXP on when the fog is lowered. */
     if (!g_PsxUsePgxp)
         return 0;
+    /* World Visibility is the switch for every mode. The far chunks (outside
+     * the 3x3 around Harry) draw uncapped, while the near ones keep the cap
+     * Pc_WorldVisCap leaves them when it is off: on without it, the town showed
+     * past a fogged band of missing ground between the two. */
+    if (!Pc_WorldVisOn())
+        return 0;
     /* Not in the dark exteriors (black fog: the night town, the late game).
      * Nothing far off is lit enough to see, and drawing the whole town there
      * still costs as much as in daylight. */
     if (g_PcConfig.wholeMapExteriors == 2)
-        return Pc_WorldVisOn() &&
-               (g_WorldEnvWork.fog.color.r >= 40 || g_WorldEnvWork.fog.color.g >= 40 ||
+        return (g_WorldEnvWork.fog.color.r >= 40 || g_WorldEnvWork.fog.color.g >= 40 ||
                 g_WorldEnvWork.fog.color.b >= 40);
     return g_PcConfig.wholeMapExteriors != 0;
 }
