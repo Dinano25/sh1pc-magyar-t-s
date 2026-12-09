@@ -668,6 +668,11 @@ void PcConfig_Load(const char* path)
         {
             g_PcConfig.worldVisibility = (atoi(value) != 0);
         }
+        else if (strcmp(key, "world_visibility_cells") == 0)
+        {
+            int c = atoi(value);
+            g_PcConfig.worldVisibilityCells = (c < 0) ? 0 : ((c > 32) ? 32 : c);
+        }
         else if (strcmp(key, "draw_distance_pct") == 0)
         {
             /* Above ~210 the view-space Z (Q8 in an s16 scratch) wraps past 128u. */
@@ -2155,7 +2160,8 @@ int PcConfig_SimplePresetDetect(void)
             g_PcConfig.flashlightMode != v.flash || g_PcConfig.shadowMapSize != v.shadow ||
             g_PcConfig.bulletDecals != v.decals || (g_PcConfig.preloadChunks != 0) != v.preload ||
             g_PcConfig.fogStrength > v.fog + 0.005f || g_PcConfig.fogStrength < v.fog - 0.005f ||
-            (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors)) ||
+            (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors ||
+                        g_PcConfig.worldVisibilityCells != 0)) ||
             (v.volFog && !v.town && g_PcConfig.worldVisibility) ||
             (g_PcConfig.perPixelLighting != 0) != v.pplight || (g_PcConfig.charaPerPixelLight != 0) != v.charaPp ||
             (g_PcConfig.volFog != 0) != v.volFog ||
@@ -2242,7 +2248,10 @@ void PcConfig_SimplePresetApply(int p)
     g_PcConfig.fogStrength        = v.fog;
     g_PcConfig.wholeMapExteriors  = v.town ? 1 : d->wholeMapExteriors;
     if (v.town)
-        g_PcConfig.worldVisibility = 1;
+    {
+        g_PcConfig.worldVisibility      = 1;
+        g_PcConfig.worldVisibilityCells = 0;
+    }
     /* High and RT Normal: the volumetric fog lies on the game's fog and the
      * town is not drawn past it. */
     else if (v.volFog)
@@ -2289,7 +2298,10 @@ void PcConfig_SimplePresetApply(int p)
     if (v.hero >= 0)
         PRESET_KEY("hero_light",       g_PcConfig.heroLight);
     if (v.town)
+    {
         PRESET_KEY("world_visibility", 1);
+        PRESET_KEY("world_visibility_cells", 0);
+    }
     else if (v.volFog)
         PRESET_KEY("world_visibility", 0);
     if (p != PC_SIMPLE_ORIGINAL)

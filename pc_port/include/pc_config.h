@@ -68,6 +68,9 @@ typedef struct {
     int worldVisibility; /* fog below 1.0 only: 1 = the whole town draws, 0 = the game's own far
                           * caps. Saved, so raising and lowering the fog again keeps the choice
                           * (config key: world_visibility) */
+    int worldVisibilityCells; /* with worldVisibility on: how far the town past the 3x3 cells around
+                               * Harry draws, in 40 m cells from his cell; 0 = all of it
+                               * (config key: world_visibility_cells) */
     int drawDistancePct; /* per-poly far cap as a % of vanilla ~61u; 200 = ~122u. Worth raising with fog turned down */
     int preloadChunks;   /* 1 = load all IPD chunks at map init instead of streaming */
     int vsync;           /* 0 = off (uncapped), 1 = on, -1 = adaptive */

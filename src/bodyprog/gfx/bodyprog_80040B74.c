@@ -2170,6 +2170,25 @@ int Pc_WholeMapEnabled(void)
     return g_PcConfig.wholeMapExteriors != 0;
 }
 
+/* World Visibility's range: how far the far chunks reach, as a distance in
+ * cells between cell centres from Harry's cell. The range only ever trims
+ * the far set; the 3x3 around Harry is exempt and draws uncapped whenever
+ * the far set draws (Pc_WorldVisCap), so there is never a band between the
+ * two with nothing in it. */
+static int Pc_WholeMapCellOutOfRange(s32 cellX, s32 cellZ)
+{
+    const int r = g_PcConfig.worldVisibilityCells;
+    s32       dx, dz;
+
+    if (r <= 0)
+        return 0;
+    dx = cellX - FLOOR_TO_STEP(Q12_TO_Q8(g_SysWork.playerWork.player.position.vx), Q12_TO_Q8(CHUNK_CELL_SIZE));
+    dz = cellZ - FLOOR_TO_STEP(Q12_TO_Q8(g_SysWork.playerWork.player.position.vz), Q12_TO_Q8(CHUNK_CELL_SIZE));
+    if (dx >= -1 && dx <= 1 && dz >= -1 && dz <= 1)
+        return 0;
+    return dx * dx + dz * dz > r * r;
+}
+
 int Pc_WorldVisCap(int stock)
 {
     if (!Pc_WorldVisOn() || stock <= 0)
@@ -2948,7 +2967,8 @@ void Ipd_ChunkCheckDraw(GsOT* ot, s32 arg1) // 0x80043A24
             {
                 if (curChunk->paddedDistanceToEdge0 > Q12(0.0f) &&
                     (!Pc_WholeMapCellOutdoor(curChunk->cellX, curChunk->cellZ) ||
-                     Pc_WholeMapChunkCulled(curChunk->cellX, curChunk->cellZ, wmConeSlope)))
+                     Pc_WholeMapChunkCulled(curChunk->cellX, curChunk->cellZ, wmConeSlope) ||
+                     Pc_WholeMapCellOutOfRange(curChunk->cellX, curChunk->cellZ)))
                 {
                     continue;
                 }

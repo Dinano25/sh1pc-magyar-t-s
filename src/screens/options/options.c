@@ -1057,7 +1057,12 @@ const char* PcOpt_QuickExtraLabel(int which, char* buf, int bufsz)
     case QO_X_FACEANIM:
         return Pc_LangQuickMenu(g_PcConfig.charaFaceAnim ? "On" : "Off");
     case QO_X_WORLDVIS:
-        return g_PcConfig.worldVisibility ? Pc_LangQuick("Full") : Pc_LangQuickMenu("Off");
+        if (!g_PcConfig.worldVisibility)
+            return Pc_LangQuickMenu("Off");
+        if (g_PcConfig.worldVisibilityCells == 0)
+            return Pc_LangQuick("Full");
+        snprintf(buf, bufsz, "%d m", g_PcConfig.worldVisibilityCells * 40);
+        return buf;
     case QO_X_CROSSHAIRMELEE:
         return Pc_LangQuickMenu(g_PcConfig.crosshairHideMelee ? "On" : "Off");
     case QO_X_LETTERBOX:
@@ -1582,11 +1587,32 @@ void PcOpt_QuickExtraAdjust(int which, int dir)
         break;
     }
     /* Read by every far cap each frame, so it applies live. */
-    case QO_X_WORLDVIS:
-        g_PcConfig.worldVisibility = !g_PcConfig.worldVisibility;
+    /* Off, then how far the town past the 3x3 cells around Harry draws, in
+     * 40 m cells (the near 3x3 always draws in full), then Full. */
+    case QO_X_WORLDVIS: {
+        static const int steps[] = { -1, 2, 3, 4, 6, 8, 0 };
+        const int n   = (int)(sizeof(steps) / sizeof(steps[0]));
+        int       cur = 0, i;
+        char      v[8];
+
+        if (g_PcConfig.worldVisibility)
+        {
+            cur = n - 1;
+            for (i = 1; i < n - 1; i++)
+                if (g_PcConfig.worldVisibilityCells != 0 && g_PcConfig.worldVisibilityCells <= steps[i]) { cur = i; break; }
+        }
+        cur += (dir < 0) ? -1 : 1;
+        if (cur < 0) cur = n - 1;
+        if (cur >= n) cur = 0;
+        g_PcConfig.worldVisibility = (steps[cur] >= 0);
+        if (steps[cur] >= 0)
+            g_PcConfig.worldVisibilityCells = steps[cur];
         PcConfig_SaveKeyValue("world_visibility", g_PcConfig.worldVisibility ? "1" : "0");
+        snprintf(v, sizeof(v), "%d", g_PcConfig.worldVisibilityCells);
+        PcConfig_SaveKeyValue("world_visibility_cells", v);
         Sd_PlaySfx(Sfx_MenuMove, 0, 64);
         break;
+    }
     /* Read by the skinned-character draw each frame, so it applies live. */
     case QO_X_FACEANIM:
         g_PcConfig.charaFaceAnim = !g_PcConfig.charaFaceAnim;
