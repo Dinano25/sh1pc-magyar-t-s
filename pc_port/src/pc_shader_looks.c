@@ -46,7 +46,7 @@ typedef struct {
     int         lineMode;  /* LN_* */
     int         lines[3];  /* scanline resolutions offered, first = default; 0 = full */
     LookDefault defs[4];
-    LookOpt     opts[PC_SHADER_ROWS - 1];
+    LookOpt     opts[PC_SHADER_OPTS];
 } Look;
 
 /* 1-8 keep the meaning they had with the built-in filters, so a saved choice
@@ -85,9 +85,30 @@ static const Look s_looks[] = {
     { "Light_Sharpen", "sharplite", "slang/sharpen/cheap-sharpen.slangp", 0, LN_NONE, { 0 },
       { { 0 } },
       { { "CS_SHARPNESS", "Sharpness" } } },
+    { "VHS", "vhs", "slang/vhs/vhs_mpalko.slangp", 0, LN_NONE, { 0 } },
+    { "VHS_Soft", "vhssoft", "slang/vhs/gristleVHS.slangp", 0, LN_NONE, { 0 } },
+    { "VCR", "vcr", "slang/vhs/ntsc-vcr.slangp", 0, LN_NONE, { 0 },
+      { { 0 } },
+      { { "magnitude", "Tracking Distortion" }, { "ia_saturation", "Saturation" }, { "ia_GRAIN_STR", "Grain" } } },
+    { "PAL_VHS", "palvhs", "slang/vhs/mudlord-pal-vhs.slangp", 0, LN_NONE, { 0 },
+      { { 0 } },
+      { { "TVNoise", "Signal Noise" }, { "phosphors", "Phosphor Mask" }, { "border", "Border" } } },
 };
 #define LOOK_COUNT   ((int)(sizeof(s_looks) / sizeof(s_looks[0])))
 #define LEGACY_COUNT 9
+
+/* Looks the quick menu shows as one entry with a Type row under it. A look
+ * not listed is an entry of its own, named by its label. */
+static const struct {
+    int         look;
+    const char* group;
+    const char* type;
+} s_groups[] = {
+    { 1, "CRT", "Guest Advanced" }, { 9, "CRT", "Lottes" }, { 10, "CRT", "Royale" }, { 11, "CRT", "Curved" },
+    { 6, "Sharpen", "Adaptive" }, { 12, "Sharpen", "Light" },
+    { 13, "VHS", "Tape" }, { 14, "VHS", "Soft Tape" }, { 15, "VHS", "VCR" }, { 16, "VHS", "PAL" },
+};
+#define GROUP_COUNT ((int)(sizeof(s_groups) / sizeof(s_groups[0])))
 
 /* The player's values, from config "shader.<id>.<param>" (param "lines" is
  * the scanline resolution). */
@@ -286,24 +307,119 @@ void PcShaderLooks_Step(int dir)
     PcShaderLooks_Apply();
 }
 
-int PcShaderLooks_IsPreset(void)
+/* The entry look `idx` is shown under, and its name inside it (NULL when the
+ * entry has only this look). */
+static const char* look_group(int idx, const char** type)
 {
-    const Look* L = look_cur();
+    static char name[32];
+    int         i, members = 0;
+    const char* group = NULL;
 
-    return L && L->preset;
+    for (i = 0; i < GROUP_COUNT; i++)
+        if (s_groups[i].look == idx)
+        {
+            group = s_groups[i].group;
+            if (type)
+                *type = s_groups[i].type;
+        }
+    if (group)
+    {
+        for (i = 0; i < GROUP_COUNT; i++)
+            if (strcmp(s_groups[i].group, group) == 0 && s_groups[i].look < PcShaderLooks_Count())
+                members++;
+        if (members > 1)
+            return group;
+    }
+    if (type)
+        *type = NULL;
+    snprintf(name, sizeof(name), "%s", PcShaderLooks_Label(idx));
+    for (i = 0; name[i]; i++)
+        if (name[i] == '_')
+            name[i] = ' ';
+    return name;
+}
+
+static void look_set(int idx)
+{
+    char b[8];
+
+    g_PcConfig.postProcess = idx;
+    snprintf(b, sizeof(b), "%d", idx);
+    PcConfig_SaveKeyValue("post_process", b);
+    PcShaderLooks_Apply();
+}
+
+/* Next entry: the type last picked in it, else its first look. */
+static void group_step(int dir)
+{
+    const int   n = PcShaderLooks_Count();
+    char        cur[32];
+    int         idx = g_PcConfig.postProcess, k;
+
+    if (idx < 0 || idx >= n)
+        idx = 0;
+    snprintf(cur, sizeof(cur), "%s", look_group(idx, NULL));
+    for (k = 0; k < n; k++)
+    {
+        idx = (idx + dir + n) % n;
+        if (strcmp(look_group(idx, NULL), cur) != 0)
+            break;
+    }
+    {
+        char         g[32];
+        const Saved* last;
+
+        snprintf(g, sizeof(g), "%s", look_group(idx, NULL));
+        /* Stepping back lands on the entry's last look; start it from its first. */
+        for (k = 0; k < n; k++)
+            if (strcmp(look_group(k, NULL), g) == 0)
+            {
+                idx = k;
+                break;
+            }
+        last = saved_find("type", g);
+        if (last && (int)last->value >= 0 && (int)last->value < n && strcmp(look_group((int)last->value, NULL), g) == 0)
+            idx = (int)last->value;
+    }
+    look_set(idx);
+}
+
+static void type_step(int dir)
+{
+    const int n = PcShaderLooks_Count();
+    char      g[32];
+    int       idx = g_PcConfig.postProcess, k;
+
+    snprintf(g, sizeof(g), "%s", look_group(idx, NULL));
+    for (k = 0; k < n; k++)
+    {
+        idx = (idx + dir + n) % n;
+        if (strcmp(look_group(idx, NULL), g) == 0)
+            break;
+    }
+    saved_set("type", g, (float)idx, 1);
+    look_set(idx);
 }
 
 const char* PcShaderLooks_RowName(int row)
 {
     const Look* L = look_cur();
+    const char* type;
 
+    if (row == 0)
+        return "Post Process";
+    if (row == 1)
+    {
+        look_group(g_PcConfig.postProcess, &type);
+        return type ? "Type" : NULL;
+    }
     if (!L || !L->preset)
         return NULL;
-    if (row == 0)
+    if (row == 2)
         return L->lineMode != LN_NONE ? "Scanline Resolution" : NULL;
-    if (row < 1 || row >= PC_SHADER_ROWS)
+    if (row < 3 || row >= PC_SHADER_ROWS)
         return NULL;
-    return L->opts[row - 1].param ? L->opts[row - 1].label : NULL;
+    return L->opts[row - 3].param ? L->opts[row - 3].label : NULL;
 }
 
 static const char* lines_label(const Look* L, int lines)
@@ -318,14 +434,25 @@ static const char* lines_label(const Look* L, int lines)
 const char* PcShaderLooks_RowValue(int row, char* buf, int bufsz)
 {
     const Look* L = look_cur();
+    const char* type = NULL;
     float       v, mn, mx, step;
 
     if (!PcShaderLooks_RowName(row))
         return "";
     if (row == 0)
+    {
+        snprintf(buf, (size_t)bufsz, "%s", look_group(g_PcConfig.postProcess, NULL));
+        return buf;
+    }
+    if (row == 1)
+    {
+        look_group(g_PcConfig.postProcess, &type);
+        return type ? type : "";
+    }
+    if (row == 2)
         return lines_label(L, look_lines(L));
-    if (!GR_RaParamFind(L->opts[row - 1].param, NULL, &mn, &mx, &step) ||
-        !look_value(L, L->opts[row - 1].param, &v))
+    if (!GR_RaParamFind(L->opts[row - 3].param, NULL, &mn, &mx, &step) ||
+        !look_value(L, L->opts[row - 3].param, &v))
         return "...";
     if (mn == 0.0f && mx == 1.0f && step == 1.0f)
         return v >= 0.5f ? "On" : "Off";
@@ -343,6 +470,16 @@ void PcShaderLooks_RowAdjust(int row, int dir)
         return;
     if (row == 0)
     {
+        group_step(dir);
+        return;
+    }
+    if (row == 1)
+    {
+        type_step(dir);
+        return;
+    }
+    if (row == 2)
+    {
         int cur = look_lines(L), i, n = 0;
 
         while (n < 3 && (n == 0 || L->lines[n]))
@@ -354,7 +491,7 @@ void PcShaderLooks_RowAdjust(int row, int dir)
         PcShaderLooks_Apply();
         return;
     }
-    o = &L->opts[row - 1];
+    o = &L->opts[row - 3];
     if (!GR_RaParamFind(o->param, NULL, &mn, &mx, &step) || !look_value(L, o->param, &v))
         return;
     v += (float)dir * step;

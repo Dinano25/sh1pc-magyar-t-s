@@ -560,16 +560,14 @@ static const QoRowDef* qo_rt_page(int* count)
     return rows;
 }
 
-/* The look, then the rows its preset offers (scanline resolution and its own
- * settings), which change with the look. */
+/* The look (CRT and VHS one entry each, with their type below), then the rows
+ * its preset offers: scanline resolution and its own settings. */
 static const QoRowDef* qo_post_page(int* count)
 {
-    static QoRowDef s_rows[3 + PC_SHADER_ROWS + 2];
+    static QoRowDef s_rows[PC_SHADER_ROWS + 3];
     static int      s_lastShape = -1;
-    int             n = 0, shape = g_PcConfig.postProcess * 2 + PcShaderLooks_IsPreset(), i, any = 0;
+    int             n = 0, shape = g_PcConfig.postProcess, i, any = 0;
 
-    s_rows[n++] = (QoRowDef){ ROW_OPT, "post_process", 0, NULL };
-    s_rows[n++] = (QoRowDef){ ROW_OPT, "tonemap", 0, NULL };
     for (i = 0; i < PC_SHADER_ROWS; i++)
     {
         const char* name = PcShaderLooks_RowName(i);
@@ -578,7 +576,7 @@ static const QoRowDef* qo_post_page(int* count)
         if (!name)
             continue;
         s_rows[n++] = (QoRowDef){ ROW_EXTRA, NULL, QO_X_SHADER + i, name };
-        any = 1;
+        any |= i >= 2;
     }
     if (any)
         s_rows[n++] = (QoRowDef){ ROW_ACTION, NULL, QO_A_SHADERRESET, "Reset Effect Settings" };

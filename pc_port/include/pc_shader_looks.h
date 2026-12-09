@@ -21,14 +21,14 @@ void        PcShaderLooks_Tick(void);
 /* Config: a "shader.<look>.<param>" key, with the "shader." already cut. */
 void        PcShaderLooks_ConfigKey(const char* key, const char* value);
 
-/* Quick menu rows for the current look: 0 = its scanline resolution, 1.. its
- * own settings. Label NULL = no such row for this look. */
-#define PC_SHADER_ROWS 6
+/* Quick menu rows: 0 = the look (CRT, VHS and Sharpen as one entry each),
+ * 1 = which of them, 2 = its scanline resolution, 3.. its preset's own
+ * settings. Name NULL = no such row for this look. */
+#define PC_SHADER_OPTS 5
+#define PC_SHADER_ROWS (3 + PC_SHADER_OPTS)
 const char* PcShaderLooks_RowName(int row);
 const char* PcShaderLooks_RowValue(int row, char* buf, int bufsz);
 void        PcShaderLooks_RowAdjust(int row, int dir);
 void        PcShaderLooks_ResetSettings(void);
-/* Whether the current look runs as a shader preset. */
-int         PcShaderLooks_IsPreset(void);
 
 #endif

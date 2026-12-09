@@ -17,3 +17,13 @@ Each shader keeps its own license, stated at the top of its file:
   film/film-grain             Martins Upitis, Creative Commons Attribution 3.0
   sharpen/adaptive-sharpen    bacondither, BSD 2-clause
   sharpen/cheap-sharpen       Hyllian, MIT
+  vhs/vhs_mpalko              adapted by hunterk from mpalko's "VHS Compression"
+                              Shadertoy (shadertoy.com/view/tsfXWj)
+  vhs/gristleVHS              torridgristle
+  vhs/ntsc-vcr                Themaister's NTSC passes (ntsc/), hunterk's "Loose
+                              Connection" static pass from drmelon's and ryk's
+                              Shadertoys, image-adjustment (public domain)
+  vhs/mudlord-pal-vhs         mudlord
+The VHS presets and the NTSC passes carry no license statement of their own;
+they are included unchanged with credit to their authors, as published in the
+libretro collection. Shadertoy shaders default to CC BY-NC-SA 3.0.
