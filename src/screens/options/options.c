@@ -28,6 +28,7 @@
 #include <string.h>
 #include "sh_log.h"
 #include "pc_config.h"
+#include "pc_shader_looks.h"
 #include "pc_mouse_cursor.h"
 #include "map_registry.h"
 #include "lang_text.h" /* PAL Language row (title-screen options) */
@@ -139,7 +140,7 @@ static s32 g_PcOptionsMenu_Page       = 0; /* index into PCOPT_PAGES */
  * which is the right behaviour for a pointer that is already there. */
 s32 g_PcOptions_HighlightSnap = 0;
 
-enum { PCK_INT, PCK_RES, PCK_FILTER, PCK_WINMODE, PCK_VSYNC, PCK_SLIDER, PCK_MAP, PCK_FLMODE, PCK_DITHER, PCK_PRESET, PCK_SDITHER, PCK_CFGMODE, PCK_RTON, PCK_RTQUAL, PCK_RT, PCK_NEXT, PCK_PREV, PCK_BACK, PCK_CHARA, PCK_QOLMODS };
+enum { PCK_INT, PCK_RES, PCK_FILTER, PCK_WINMODE, PCK_VSYNC, PCK_SLIDER, PCK_MAP, PCK_FLMODE, PCK_DITHER, PCK_PRESET, PCK_SDITHER, PCK_CFGMODE, PCK_RTON, PCK_RTQUAL, PCK_RT, PCK_NEXT, PCK_PREV, PCK_BACK, PCK_CHARA, PCK_QOLMODS, PCK_POST };
 
 /* PC-options row origin. The heading sits at y=20 and the rows used to start at 56,
  * leaving a full empty row beneath it while the pages ran off the BOTTOM of the
@@ -229,7 +230,7 @@ static const s_PcOpt PCOPT_G[] = {
      * size given as a resolution (PcOpt_DitherChoices). */
     { "Dithering",      NULL,                           "dithering",            NULL,      0, NULL,      NULL,                          1, PCK_DITHER },
     { "PGXP",           &g_PcConfig.usePgxp,            "use_pgxp",             VAL_ONOFF, 2, LBL_ONOFF, &g_PsxUsePgxp,                 1, PCK_INT    },
-    { "Post_Process",   &g_PcConfig.postProcess,        "post_process",         VAL_POST,  9, LBL_POST,  &g_cfg_postProcess,            1, PCK_INT    },
+    { "Post_Process",   &g_PcConfig.postProcess,        "post_process",         VAL_POST,  9, LBL_POST,  NULL,                          1, PCK_POST   },
     /* Tone_Mapping is on the next page, for the Config_Mode row's room. */
     /* Character_Customization went to the next page to make room for
      * Dithering; Antialiasing went to System earlier for the same reason. */
@@ -408,7 +409,7 @@ static const s_PcOpt PCOPT_SG[] = {
     { "Window_Mode",    &g_PcConfig.fullscreen,         "fullscreen",           VAL_WIN,   3, LBL_WIN,   NULL,                          1, PCK_WINMODE },
     { "Render_Scale",   NULL, "render_scale", NULL, 0, NULL, NULL, 1, PCK_SLIDER, &g_PcConfig.renderScale, &g_cfg_renderScale, 0.25f, 1.0f, 0.05f },
     { "Dithering",      NULL,                           NULL,                   NULL,      0, NULL,      NULL,                          1, PCK_SDITHER },
-    { "Post_Process",   &g_PcConfig.postProcess,        "post_process",         VAL_POST,  9, LBL_POST,  &g_cfg_postProcess,            1, PCK_INT    },
+    { "Post_Process",   &g_PcConfig.postProcess,        "post_process",         VAL_POST,  9, LBL_POST,  NULL,                          1, PCK_POST   },
     { "Tone_Mapping",   &g_PcConfig.tonemap,            "tonemap",              VAL_TONE,  4, LBL_TONE,  &g_cfg_tonemap,                1, PCK_INT    },
     { "FMV_Movie_Vol",  NULL, "fmv_volume",             NULL, 0, NULL, NULL, 1, PCK_SLIDER, &g_PcConfig.fmvVolume,           &g_PcFmvVolume,             0.0f, 1.0f, 0.05f },
     { "Next_Page",      NULL,                           NULL,                   NULL,      0, NULL,      NULL,                          0, PCK_NEXT   },
@@ -691,6 +692,9 @@ static const char* PcOpt_ValueLabel(const s_PcOpt* e, char* buf, int bufsz)
     if (e->kind == PCK_RTQUAL) {
         return Pc_Rt_QualityName(Pc_Rt_Quality());
     }
+    if (e->kind == PCK_POST) {
+        return PcShaderLooks_Label(g_PcConfig.postProcess);
+    }
     if (e->field == NULL)
         return "";
     {
@@ -838,6 +842,11 @@ static void PcOpt_AdjustRow(const s_PcOpt* e, int dir)
     }
     if (e->kind == PCK_RTQUAL) {
         Pc_Rt_QualityStep(dir);
+        SH_DBG_ECHO("%s: %s", e->name, PcOpt_ValueLabel(e, vbuf, sizeof(vbuf)));
+        return;
+    }
+    if (e->kind == PCK_POST) {
+        PcShaderLooks_Step(dir);
         SH_DBG_ECHO("%s: %s", e->name, PcOpt_ValueLabel(e, vbuf, sizeof(vbuf)));
         return;
     }

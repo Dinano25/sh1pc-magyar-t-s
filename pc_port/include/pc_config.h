@@ -261,7 +261,8 @@ typedef struct {
                           * need libEGL.dll + libGLESv2.dll beside the exe; without them the game logs a
                           * warning and falls back to "gl". Mostly of interest because overlay/capture
                           * tools hook DXGI and Vulkan far more reliably than they hook opengl32. */
-    int postProcess;     /* full-screen post-process look: 0 = off, 1.. = built-in filter (config key: post_process) */
+    int postProcess;     /* full-screen post-process look: 0 = off, 1.. = a look of pc_shader_looks.c (config key: post_process) */
+    int postProcessLegacy; /* 1 = the built-in filters even where shader presets can run (config key: post_process_legacy) */
     int tonemap;         /* tone-map operator: 0=off,1=Reinhard,2=ACES,3=Filmic (config key: tonemap) */
     int flashlightMode;     /* THE flashlight setting (config key: flashlight_mode):
                              * 0 = Classic (PSX per-vertex), 1 = Classic + Shadows

@@ -37,6 +37,7 @@
 #include "pc_native_menu_draw.h"
 #include "pc_mouse_cursor.h"
 #include "pc_config.h"
+#include "pc_shader_looks.h"
 #include "pc_rt.h"
 #include <PsyX/PsyX_public.h>
 #include "lang_text.h"
@@ -86,9 +87,11 @@ extern void        PcOpt_QuickExtraAdjust(int which, int dir);
 extern void        PcOpt_QuickViewReset(int mode);
 
 #define QO_X_QUICK_WEAPONS 1000
+/* Rows of the current post-process look (pc_shader_looks.h): this + row. */
+#define QO_X_SHADER 2000
 #define QO_GARBAGE  48
 #define QO_MAX_ROWS 17
-#define QO_PAGES    12
+#define QO_PAGES    13
 /* Every page lays out on the same row pitch -- the pitch QO_ROW_SLOTS rows
  * would get in the full-height panel -- and the panel shrinks to its rows.
  * Deriving the pitch from each page's own row count made the text a different
@@ -106,7 +109,7 @@ extern void        PcOpt_QuickViewReset(int mode);
  * Left/Right must not trigger it, or scrolling past "Reset View Settings"
  * with the arrows would undo the player's tuning. */
 enum { ROW_OPT = 0, ROW_EXTRA, ROW_PAGE, ROW_CLOSE, ROW_CHEAT, ROW_ACTION };
-enum { QO_A_VIEWRESET = 0, QO_A_KEYBINDS };
+enum { QO_A_VIEWRESET = 0, QO_A_KEYBINDS, QO_A_SHADERRESET };
 
 typedef struct
 {
@@ -557,7 +560,40 @@ static const QoRowDef* qo_rt_page(int* count)
     return rows;
 }
 
-enum { QO_PG_GFX1 = 0, QO_PG_GFX1B, QO_PG_GFX2, QO_PG_RT, QO_PG_HUD, QO_PG_AUDIO, QO_PG_VIEW,
+/* The look, then the rows its preset offers (scanline resolution and its own
+ * settings), which change with the look. */
+static const QoRowDef* qo_post_page(int* count)
+{
+    static QoRowDef s_rows[3 + PC_SHADER_ROWS + 2];
+    static int      s_lastShape = -1;
+    int             n = 0, shape = g_PcConfig.postProcess * 2 + PcShaderLooks_IsPreset(), i, any = 0;
+
+    s_rows[n++] = (QoRowDef){ ROW_OPT, "post_process", 0, NULL };
+    s_rows[n++] = (QoRowDef){ ROW_OPT, "tonemap", 0, NULL };
+    for (i = 0; i < PC_SHADER_ROWS; i++)
+    {
+        const char* name = PcShaderLooks_RowName(i);
+
+        shape = shape * 3 + (name != NULL);
+        if (!name)
+            continue;
+        s_rows[n++] = (QoRowDef){ ROW_EXTRA, NULL, QO_X_SHADER + i, name };
+        any = 1;
+    }
+    if (any)
+        s_rows[n++] = (QoRowDef){ ROW_ACTION, NULL, QO_A_SHADERRESET, "Reset Effect Settings" };
+    s_rows[n++] = (QoRowDef)QO_NAV_ROW;
+    s_rows[n++] = (QoRowDef)QO_CLOSE_ROW;
+    if (shape != s_lastShape)
+    {
+        s_lastShape     = shape;
+        s_viewRowsDirty = 1;
+    }
+    *count = n;
+    return s_rows;
+}
+
+enum { QO_PG_GFX1 = 0, QO_PG_GFX1B, QO_PG_POST, QO_PG_GFX2, QO_PG_RT, QO_PG_HUD, QO_PG_AUDIO, QO_PG_VIEW,
        QO_PG_CHEATS1, QO_PG_CHEATS2, QO_PG_DEBUG1, QO_PG_DEBUG2, QO_PG_CONTROLS };
 
 #define QO_TABLE(t) (*count = (int)(sizeof(t) / sizeof((t)[0])), (t))
@@ -580,6 +616,7 @@ static const QoRowDef* qo_page_rows(int page, int* count)
     {
         case QO_PG_GFX1:     return qo_gfx1_page(count);
         case QO_PG_GFX1B:    return qo_gfx1b_page(count);
+        case QO_PG_POST:     return qo_post_page(count);
         case QO_PG_GFX2:     return QO_TABLE(s_pageGfx2);
         case QO_PG_RT:       return qo_rt_page(count);
         case QO_PG_HUD:      return QO_TABLE(s_pageHud);
@@ -597,7 +634,7 @@ static const QoRowDef* qo_page_rows(int page, int* count)
 /* The title, and the Previous / Next row's destinations. No slashes in these:
  * the row already separates its two destinations with one. */
 static const char* const s_pageNames[QO_PAGES] = {
-    "Graphics", "Graphics 2", "Lighting & Effects", "Ray Tracing", "HUD", "Audio", "View",
+    "Graphics", "Graphics 2", "Post-Processing", "Lighting & Effects", "Ray Tracing", "HUD", "Audio", "View",
     "Cheats", "Cheat Actions", "Debug", "Debug Actions", "Controls" };
 
 /* ------------------------------------------------------------------ */
@@ -1607,6 +1644,8 @@ static void qo_row_value(const QoRowDef* r, char* out, int n)
         if (r->extra == QO_X_QUICK_WEAPONS) {
             extern int g_PcQuickWeaponsEnabled;
             snprintf(out, (size_t)n, "%s", g_PcQuickWeaponsEnabled ? "On" : "Off");
+        } else if (r->extra >= QO_X_SHADER && r->extra < QO_X_SHADER + PC_SHADER_ROWS) {
+            snprintf(out, (size_t)n, "%s", PcShaderLooks_RowValue(r->extra - QO_X_SHADER, buf, (int)sizeof(buf)));
         } else
             snprintf(out, (size_t)n, "%s", PcOpt_QuickExtraLabel(r->extra, buf, (int)sizeof(buf)));
     }
@@ -1810,6 +1849,8 @@ static void qo_activate(const QoRowDef* r, int dir)
                 g_PcQuickWeaponsEnabled = !g_PcQuickWeaponsEnabled;
                 value = g_PcQuickWeaponsEnabled ? "1" : "0";
                 PcConfig_SaveKeyValues(&key, &value, 1);
+            } else if (r->extra >= QO_X_SHADER && r->extra < QO_X_SHADER + PC_SHADER_ROWS) {
+                PcShaderLooks_RowAdjust(r->extra - QO_X_SHADER, dir);
             } else {
                 PcOpt_QuickExtraAdjust(r->extra, dir);
                 /* The other mode's Graphics page has other rows. */
@@ -2182,6 +2223,11 @@ static void qo_confirm(const QoRowDef* r)
     {
         if (r->extra == QO_A_VIEWRESET)
             PcOpt_QuickViewReset(qo_view_cam_mode());
+        else if (r->extra == QO_A_SHADERRESET)
+        {
+            qo_beep(Sfx_MenuConfirm);
+            PcShaderLooks_ResetSettings();
+        }
         else if (r->extra == QO_A_KEYBINDS)
         {
             qo_beep(Sfx_MenuConfirm);

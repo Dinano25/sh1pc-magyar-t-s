@@ -322,6 +322,20 @@ add_custom_command(TARGET SilentHillPC POST_BUILD
 # macOS: the same directory holds libEGL.dylib + libGLESv2.dylib for the
 # renderer=metal backend (ANGLE's Metal device). make_app.sh moves them into
 # Contents/Frameworks when packaging the app.
+# librashader, for the post-process looks that run RetroArch shader presets
+# (PsyX_rashader.cpp). Optional like ANGLE: the game loads it at run time and
+# keeps the built-in looks without it. Not vendored (15 MB, its own release
+# cadence); drop librashader.dll (Windows) or librashader.dylib (macOS) from
+# https://github.com/SnowflakePowered/librashader/releases into
+# pc_port/librashader/. CI downloads the pinned release itself.
+if((WIN32 OR APPLE) AND EXISTS "${CMAKE_SOURCE_DIR}/librashader")
+    add_custom_command(TARGET SilentHillPC POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+                "${CMAKE_SOURCE_DIR}/librashader" "$<TARGET_FILE_DIR:SilentHillPC>"
+        COMMENT "Copying librashader (shader preset looks)"
+    )
+endif()
+
 if((WIN32 OR APPLE) AND EXISTS "${CMAKE_SOURCE_DIR}/angle")
     add_custom_command(TARGET SilentHillPC POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory

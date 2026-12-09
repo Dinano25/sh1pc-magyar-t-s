@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "pc_config.h"
+#include "pc_shader_looks.h"
 #include "lang_pack.h"
 #include "pc_title_style.h"
 #include "lang_text.h"
@@ -1023,6 +1024,14 @@ void PcConfig_Load(const char* path)
         else if (strcmp(key, "fmv_psx_volume") == 0)
         {
             g_PcConfig.fmvPsxVolume = atoi(value) ? 1 : 0;
+        }
+        else if (strcmp(key, "post_process_legacy") == 0)
+        {
+            g_PcConfig.postProcessLegacy = atoi(value) ? 1 : 0;
+        }
+        else if (strncmp(key, "shader.", 7) == 0)
+        {
+            PcShaderLooks_ConfigKey(key + 7, value);
         }
         else if (strcmp(key, "post_process_intensity") == 0)
         {
