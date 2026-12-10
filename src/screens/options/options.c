@@ -140,7 +140,9 @@ static s32 g_PcOptionsMenu_Page       = 0; /* index into PCOPT_PAGES */
  * which is the right behaviour for a pointer that is already there. */
 s32 g_PcOptions_HighlightSnap = 0;
 
-enum { PCK_INT, PCK_RES, PCK_FILTER, PCK_WINMODE, PCK_VSYNC, PCK_SLIDER, PCK_MAP, PCK_FLMODE, PCK_DITHER, PCK_PRESET, PCK_SDITHER, PCK_CFGMODE, PCK_RTON, PCK_RTQUAL, PCK_RT, PCK_NEXT, PCK_PREV, PCK_BACK, PCK_CHARA, PCK_QOLMODS, PCK_POST };
+enum { PCK_INT, PCK_RES, PCK_FILTER, PCK_WINMODE, PCK_VSYNC, PCK_SLIDER, PCK_MAP, PCK_FLMODE, PCK_DITHER, PCK_PRESET, PCK_SDITHER, PCK_CFGMODE, PCK_RTON, PCK_RTQUAL, PCK_RT, PCK_POST,
+       /* From here on: buttons, not values (kind >= PCK_NEXT). */
+       PCK_NEXT, PCK_PREV, PCK_BACK, PCK_CHARA, PCK_QOLMODS };
 
 /* PC-options row origin. The heading sits at y=20 and the rows used to start at 56,
  * leaving a full empty row beneath it while the pages ran off the BOTTOM of the
