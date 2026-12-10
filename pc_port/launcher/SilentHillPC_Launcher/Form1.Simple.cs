@@ -424,12 +424,13 @@ public partial class Form1
             v["native_resolution"] = "0"; v["vsync"] = "1"; v["fps_cap"] = "0"; v["use_pgxp"] = "1";
             v["bullet_decals"] = "1"; v["widescreen_mode"] = "1"; v["menu_pillarbox"] = "1";
             v["texture_filter"] = filter[id]; v["msaa"] = msaa[id];
-            if (id >= 4 || rt >= 2)
+            if (id >= 3)
             {
-                // Ultra and RT High up draw the whole town; the volumetric fog
-                // stands in for the game's fog there, so it stays at 1.0.
+                // High and RT High up draw the town to 160 m (4 cells, as the
+                // game's presets); the volumetric fog stands in for the game's
+                // fog there, so it stays at 1.0.
                 v["fog_strength"] = "1.00"; v["whole_map_exteriors"] = "1"; v["world_visibility"] = "1";
-                v["world_visibility_cells"] = "0";
+                v["world_visibility_cells"] = "4";
             }
             v["flashlight_mode"] = flash[id]; v["shadow_resolution"] = shadow[id];
         }
@@ -440,9 +441,9 @@ public partial class Form1
         v["per_pixel_lighting"]    = id >= 2 ? "1" : "0";
         v["chara_per_pixel_light"] = id >= 2 ? "1" : "0";
         if (id >= 3) v["hero_light"] = "2";
-        // Volumetric fog from High up and in every RT preset; where the town
+        // Volumetric fog from Normal up and in every RT preset; where the town
         // is not drawn it lies on the game's fog.
-        v["vol_fog"] = id >= 3 || rt > 0 ? "1" : "0";
+        v["vol_fog"] = id >= 2 || rt > 0 ? "1" : "0";
         if (v["vol_fog"] == "1" && !v.ContainsKey("world_visibility")) v["world_visibility"] = "0";
         // Ray-traced shadows, reflections and ambient occlusion: the RT presets.
         // Half size and few rays on RT Normal, the full picture above it.

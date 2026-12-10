@@ -2044,6 +2044,11 @@ static void PcConfig_SimpleNewPlayer(void)
     PcConfig_SimplePresetApply(PcConfig_IsXbox() ? PC_SIMPLE_LOW : PC_SIMPLE_NORMAL);
 }
 
+/* The presets' World Visibility: 160 m. In map2_s00 at its heaviest view it
+ * took about a tenth off a whole-town frame against Full; most of what is past
+ * it there is fogged anyway. */
+#define PC_SIMPLE_TOWN_CELLS 4
+
 /* hero: -1 = the preset leaves Hero Light alone. */
 /* rt: 0 = no ray tracing, else its level, with rtHalf, rtRays (shadow), rtAoRays
  * and rtGi (bounce rays, 0 = no bounce light). */
@@ -2074,16 +2079,17 @@ static void PcConfig_SimplePresetValues(int p, SimplePreset* v)
     v->pplight = (p >= PC_SIMPLE_NORMAL);
     v->charaPp = (p >= PC_SIMPLE_NORMAL);
     v->hero    = (p >= PC_SIMPLE_HIGH) ? 2 : -1;
-    /* Volumetric fog from High up, and in every RT preset. */
-    v->volFog  = SH_VOLFOG && (p >= PC_SIMPLE_HIGH || rt != 0);
+    /* Volumetric fog from Normal up, and in every RT preset. */
+    v->volFog  = SH_VOLFOG && (p >= PC_SIMPLE_NORMAL || rt != 0);
 
     /* The whole map loaded up front: every preset where there is the memory
      * for it; on a phone or in a browser only from Normal up. */
     v->preload = PC_SIMPLE_IN_GAME_ONLY ? (p >= PC_SIMPLE_NORMAL) : 1;
-    /* Ultra and RT High up draw the whole town. Where the volumetric fog can
-     * stand in for the game's fog it does, at fog 1.0; without it they thin
-     * the game's fog instead, as nothing past 1.0 would show. */
-    v->town = (p >= PC_SIMPLE_ULTRA || rt >= 2);
+    /* High and RT High up draw the town, to 160 m (PC_SIMPLE_TOWN_CELLS).
+     * Where the volumetric fog can stand in for the game's fog it does, at fog
+     * 1.0; without it they thin the game's fog instead, as nothing past 1.0
+     * would show. */
+    v->town = (p >= PC_SIMPLE_HIGH);
     v->fog  = (v->town && !SH_VOLFOG) ? 0.95f : d->fogStrength;
 
     if (p == PC_SIMPLE_ORIGINAL)
@@ -2170,7 +2176,7 @@ int PcConfig_SimplePresetDetect(void)
             g_PcConfig.bulletDecals != v.decals || (g_PcConfig.preloadChunks != 0) != v.preload ||
             g_PcConfig.fogStrength > v.fog + 0.005f || g_PcConfig.fogStrength < v.fog - 0.005f ||
             (v.town && (!g_PcConfig.worldVisibility || !g_PcConfig.wholeMapExteriors ||
-                        g_PcConfig.worldVisibilityCells != 0)) ||
+                        g_PcConfig.worldVisibilityCells != PC_SIMPLE_TOWN_CELLS)) ||
             (v.volFog && !v.town && g_PcConfig.worldVisibility) ||
             (g_PcConfig.perPixelLighting != 0) != v.pplight || (g_PcConfig.charaPerPixelLight != 0) != v.charaPp ||
             (g_PcConfig.volFog != 0) != v.volFog ||
@@ -2262,9 +2268,9 @@ void PcConfig_SimplePresetApply(int p)
     if (v.town)
     {
         g_PcConfig.worldVisibility      = 1;
-        g_PcConfig.worldVisibilityCells = 0;
+        g_PcConfig.worldVisibilityCells = PC_SIMPLE_TOWN_CELLS;
     }
-    /* High and RT Normal: the volumetric fog lies on the game's fog and the
+    /* Normal and RT Normal: the volumetric fog lies on the game's fog and the
      * town is not drawn past it. */
     else if (v.volFog)
         g_PcConfig.worldVisibility = 0;
@@ -2313,7 +2319,7 @@ void PcConfig_SimplePresetApply(int p)
     if (v.town)
     {
         PRESET_KEY("world_visibility", 1);
-        PRESET_KEY("world_visibility_cells", 0);
+        PRESET_KEY("world_visibility_cells", PC_SIMPLE_TOWN_CELLS);
     }
     else if (v.volFog)
         PRESET_KEY("world_visibility", 0);
