@@ -125,7 +125,7 @@ jobs:
           # compat shim and replaces the MinGW SDL2.dll copied above.
           cp pc_port/sdl/*.dll "$STAGE/"
           # librashader for the shader preset looks (pc_port/CMakeLists.txt).
-          cp pc_port/librashader/librashader.dll "$STAGE/"
+          cp pc_port/librashader/windows/librashader.dll "$STAGE/"
           echo "Bundled runtime DLLs:"; ls "$STAGE"/*.dll
 
       # The launcher only replaces itself with a strictly newer version, so the
