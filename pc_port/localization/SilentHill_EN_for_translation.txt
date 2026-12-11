@@ -65,63 +65,63 @@
 
 [COMMON.0]
 EN: Yes
-TR: 
+TR: Igen
 
 [COMMON.1]
 EN: No
-TR: 
+TR: Nem
 
 [COMMON.2]
 EN: Someday, someone may experience ~N these bizarre events. Hopefully, ~N they will find my notes useful. ~E
-TR: 
+TR: Valamikor, valaki talán átéli ~N ezeket a furcsa dolgokat. Remélem, ~N hasznosnak találják majd. ~E
 
 [COMMON.3]
 EN: ~D I don't have the map ~N for this place.~E
-TR: 
+TR: ~D Nincs térképem ~N ehhez a helyhez. ~E
 
 [COMMON.4]
 EN: ~D Too dark to look ~N at the map here. ~E
-TR: 
+TR: ~D Túl sötét van hogy ~N lássam a térképet. ~E
 
 [COMMON.5]
 EN: There is a ~C2 First aid kit ~C7 . ~N Take it? ~S4
-TR: 
+TR: Ez egy ~C2 Elsősegély csomag~C7 . ~N Elvegyem? ~S4
 
 [COMMON.6]
 EN: There is a ~C2 Health drink ~C7 . ~N Take it? ~S4
-TR: 
+TR: Itt van egy ~C2 Energiaital ~C7 . ~N Elvegyem? ~S4
 
 [COMMON.7]
 EN: There is an ~C2 Ampoule ~C7 . ~N Take it? ~S4
-TR: 
+TR: Ez ~C2 Ampulla ~C7 . ~N Elvegyem? ~S4
 
 [COMMON.8]
 EN: There are some ~C2 Handgun bullets ~C7 . ~N Take it? ~S4
-TR: 
+TR: Itt van pár ~C2 Pisztolytöltény ~C7 . ~N Elvegyem? ~S4
 
 [COMMON.9]
 EN: There are some ~C2 Rifle shells ~C7 . ~N Take it? ~S4
-TR: 
+TR: Itt van pár ~C2 Puskalőszer ~C7 . ~N Elvegyem? ~S4
 
 [COMMON.10]
 EN: There are some ~C2 Shotgun shells ~C7 . ~N Take it? ~S4
-TR: 
+TR: Itt van pár ~C2 Sörét ~C7 . ~N Elvegyem? ~S4
 
 [COMMON.11]
 EN: The lock is jammed. ~N This door can't be opened. ~E
-TR: 
+TR: Az ajtó beragadt. ~N Nem tudom kinyitni. ~E
 
 [COMMON.12]
 EN: It's locked.~E
-TR: 
+TR: Zárva van. ~E
 
 [COMMON.13]
 EN: It's unlocked.~E
-TR: 
+TR: Kinyílt. ~E
 
 [COMMON.14]
 EN: ~C6Now Making!~C7~E
-TR: 
+TR: ~C6Most készül!~C7~E
 
 
 
@@ -132,73 +132,73 @@ TR:
 [MENU.English]
 NOTE: Options > Language row
 EN: English
-TR: 
+TR: Angol
 
 [MENU.German]
 NOTE: Options > Language row
 EN: German
-TR: 
+TR: Német
 
 [MENU.French]
 NOTE: Options > Language row
 EN: French
-TR: 
+TR: Francia
 
 [MENU.Spanish]
 NOTE: Options > Language row
 EN: Spanish
-TR: 
+TR: Spanyol
 
 [MENU.Italian]
 NOTE: Options > Language row
 EN: Italian
-TR: 
+TR: Olasz
 
 [MENU.Japanese]
 NOTE: Options > Language row
 EN: Japanese
-TR: 
+TR: Japán
 
 [MENU.Chinese]
 NOTE: Options > Language row
 EN: Chinese
-TR: 
+TR: Kínai
 
 [MENU.Can't_use_it_here.]
 NOTE: inventory prompt
 EN: Can't use it here.
-TR: 
+TR: Itt nem tudom használni.
 
 [MENU.Too_dark_to_look_at
 		the_item_here.]
 NOTE: inventory prompt
 EN: Too dark to look at the item here.
-TR: 
+TR: Túl sötét van hogy szemügyre vegyem.
 
 [MENU.Stock:]
 NOTE: inventory label, max ~10 characters
 EN: Stock:
-TR: 
+TR: Készlet:
 
 [MENU.--On--]
 NOTE: inventory label, max ~10 characters
 EN: ==On==
-TR: 
+TR: ==Bekapcsolva==
 
 [MENU.--Off--]
 NOTE: inventory label, max ~10 characters
 EN: ==Off==
-TR: 
+TR: ==Kikapcsolva==
 
 [MENU.--Use_OK--]
 NOTE: inventory label, max ~10 characters
 EN: ==Use OK==
-TR: 
+TR: ==Használható==
 
 [MENU.--Use_OK?--]
 NOTE: inventory label, max ~10 characters
 EN: ==Use OK?==
-TR: 
+TR: ==Használható?==
 
 [MENU.--Use_NG--]
 NOTE: inventory label, max ~10 characters
