@@ -889,37 +889,37 @@ TR: Név:
 
 [MENU.Preload_Chunks]
 EN: Preload Chunks
-TR: 
+TR: Pályák Előtöltése
 
 [MENU.PP_Flashlight]
 EN: PP Flashlight
-TR: 
+TR: PP Zseblámpa
 
 [MENU.PP_Shadows]
 EN: PP Shadows
-TR: 
+TR: PP Árnyékok
 
 [MENU.External]
 EN: External
-TR: 
+TR: Külső
 
 [MENU.In_Game]
 EN: In Game
-TR: 
+TR: Játékban
 
 [MENU.Both]
 EN: Both
-TR: 
+TR: Mindkettő
 
 [MENU.Too_dark_to_look_at
 		the_map_here.]
 EN: Too dark to look at the map here.
-TR: 
+TR: Túl sötét van hogy megnézzem a térképet.
 
 [MENU.I_don't_have_the_map
 		for_this_place.]
 EN: I don't have the map for this place.
-TR: 
+TR: Nincs térképem ehhez a helyhez.
 
 
 
@@ -930,42 +930,42 @@ TR:
 [MENU.GAME_RESULT]
 NOTE: results screen title, max ~20 characters
 EN: GAME RESULT
-TR: 
+TR: JÁTÉK EREDMÉNYEI
 
 [MENU.Mode]
 NOTE: results screen label, the difficulty follows, max ~18 characters
 EN: Mode
-TR: 
+TR: Mód
 
 [MENU.Saves]
 NOTE: results screen label, a number follows, max ~20 characters
 EN: Saves
-TR: 
+TR: Mentések
 
 [MENU.Continues]
 NOTE: results screen label, a number follows, max ~20 characters
 EN: Continues
-TR: 
+TR: Folytatások
 
 [MENU.Total_time]
 NOTE: results screen label, the play time follows, max ~13 characters
 EN: Total time
-TR: 
+TR: Teljes idő
 
 [MENU.Walking_distance]
 NOTE: results screen label, a distance follows, max ~16 characters
 EN: Walking distance
-TR: 
+TR: Gyaloglott táv
 
 [MENU.Running_distance]
 NOTE: results screen label, a distance follows, max ~16 characters
 EN: Running distance
-TR: 
+TR: Futott táv
 
 [MENU.Items]
 NOTE: results screen label, "found / total" follows, max ~16 characters
 EN: Items
-TR: 
+TR: Tárgyak
 
 [MENU.Game_clear]
 NOTE: results screen label, the number of clears follows, max ~20 characters
@@ -975,47 +975,47 @@ TR:
 [MENU.Ending]
 NOTE: results screen label, the ending name follows, max ~19 characters
 EN: Ending
-TR: 
+TR: Befejezés
 
 [MENU.--Your_rank--]
 NOTE: results screen label, the rank stars follow on the same line, max ~13 characters
 EN: ==Your rank==
-TR: 
+TR: ==Rang==
 
 [MENU.Defeated_enemy_by_shooting]
 NOTE: results screen label, a number follows, max ~23 characters
 EN: Defeated enemy by shooting
-TR: 
+TR: Lelőtt ellenségek
 
 [MENU.Defeated_enemy_by_fighting]
 NOTE: results screen label, a number follows, max ~23 characters
 EN: Defeated enemy by fighting
-TR: 
+TR: Agyonvert ellenségek
 
 [MENU.Shooting_style]
 NOTE: results screen heading over the four rows below, max ~20 characters
 EN: Shooting style
-TR: 
+TR: Lövés stílus
 
 [MENU.Short_range_shots]
 NOTE: results screen label, a percentage follows, max ~19 characters
 EN: Short range shots
-TR: 
+TR: Közeli találatok
 
 [MENU.Middle_range_shots]
 NOTE: results screen label, a percentage follows, max ~19 characters
 EN: Middle range shots
-TR: 
+TR: Közepes találatok
 
 [MENU.Long_range_shots]
 NOTE: results screen label, a percentage follows, max ~19 characters
 EN: Long range shots
-TR: 
+TR: Messzi találatok
 
 [MENU.No_aiming_shots]
 NOTE: results screen label, a percentage follows, max ~19 characters
 EN: No aiming shots
-TR: 
+TR: Vak találatok
 
 
 
