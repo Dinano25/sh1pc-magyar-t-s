@@ -203,416 +203,416 @@ TR: ==Használható?==
 [MENU.--Use_NG--]
 NOTE: inventory label, max ~10 characters
 EN: ==Use NG==
-TR: 
+TR: ==NG haszn.==
 
 [MENU.Fuel:]
 NOTE: inventory label, max ~10 characters
 EN: Fuel:
-TR: 
+TR: Üzemanyag:
 
 [MENU.________New_save]
 NOTE: save/load screen, the empty-slot row
 EN:  New save
-TR: 
+TR: Új mentés
 
 [MENU.____Create_new_file]
 NOTE: save/load screen, prompt
 EN:  Create new file
-TR: 
+TR: Mentés elkészítése
 
 [MENU.____File_is_damaged]
 NOTE: save/load screen, a corrupt slot
 EN:  File is damaged
-TR: 
+TR: A mentés sérült
 
 [MENU.MEMORY_CARD
 is_not_inserted]
 NOTE: save/load screen, two lines -- keep the line break
 EN: MEMORY CARD is not inserted
-TR: 
+TR: MEMÓRIAKÁRTYA nincs behelyezve
 
 [MENU.MEMORY_CARD
 is_not_formatted]
 NOTE: save/load screen, two lines -- keep the line break
 EN: MEMORY CARD is not formatted
-TR: 
+TR: MEMÓRIAKÁRTYA nincs formázva
 
 [MENU.MEMORY_CARD
 may_be_broken]
 NOTE: save/load screen, two lines -- keep the line break
 EN: MEMORY CARD may be broken
-TR: 
+TR: MEMÓRIAKÁRTYA sérült lehet
 
 [MENU.Now_checking
 MEMORY_CARD]
 NOTE: save/load screen, two lines -- keep the line break
 EN: Now checking MEMORY CARD
-TR: 
+TR: MEMÓRIAKÁRTYA ellenőrzése
 
 [MENU.Out_of_blocks]
 NOTE: save/load screen
 EN: Out of blocks
-TR: 
+TR: Elfogy. blokkok
 
 [MENU.No_data_file]
 NOTE: save/load screen
 EN: No data file
-TR: 
+TR: Nincs adat
 
 [MENU.Yes__________No]
 NOTE: save/load confirm; the gap between the two words is the layout
 EN: Yes No
-TR: 
+TR: Igen Nem
 
 [MENU.Bus]
 NOTE: save-point name
 EN: Bus
-TR: 
+TR: Busz
 
 [MENU.BRIGHTNESS]
 NOTE: brightness screen; the trailing space is the layout
 EN: BRIGHTNESS
-TR: 
+TR: FÉNYERŐ
 
 [MENU.CONTRAST]
 NOTE: brightness screen; the trailing spaces are the layout
 EN: CONTRAST
-TR: 
+TR: KONTRASZT
 
 [MENU.SATURATION]
 NOTE: brightness screen; the trailing space is the layout
 EN: SATURATION
-TR: 
+TR: SZATURÁCIÓ
 
 [MENU.USER]
 NOTE: controller preset name
 EN: USER
-TR: 
+TR: FELHASZNÁLÓ
 
 [MENU.TYPE_1]
 NOTE: controller preset name
 EN: TYPE 1
-TR: 
+TR: TÍPUS 1
 
 [MENU.TYPE_2]
 NOTE: controller preset name
 EN: TYPE 2
-TR: 
+TR: TÍPUS 2
 
 [MENU.TYPE_3]
 NOTE: controller preset name
 EN: TYPE 3
-TR: 
+TR: TÍPUS 3
 
 [MENU.ACHIEVEMENTS]
 NOTE: title menu row and Achievements screen heading
 EN: ACHIEVEMENTS
-TR: 
+TR: TELJESÍTMÉNYEK
 
 [MENU.UNLOCKED]
 NOTE: Achievements screen, ": <date and time>" follows on the same line; max ~9 characters
 EN: UNLOCKED
-TR: 
+TR: FELOLDVA
 
 [MENU.LOCKED]
 NOTE: Achievements screen, an achievement not yet earned
 EN: LOCKED
-TR: 
+TR: ZÁROLT
 
 [MENU.Point]
 NOTE: Achievements screen, after "1"
 EN: Point
-TR: 
+TR: Pont
 
 [MENU.Points]
 NOTE: Achievements screen, after any other number; an abbreviation is fine
 EN: Points
-TR: 
+TR: Pontok
 
 [MENU.points]
 NOTE: Achievements screen counter "(12/400 points)"; an abbreviation is fine
 EN: points
-TR: 
+TR: pontok
 
 [MENU.Gamepad_Icons]
 NOTE: Controls screen row; its value (Auto / PS Classic / PS Modern / Xbox / Nintendo / Steam) shares the line
 EN: Gamepad Icons
-TR: 
+TR: Vezérlő Ikonok
 
 [MENU.Auto]
 NOTE: Gamepad Icons value: follows the connected controller
 EN: Auto
-TR: 
+TR: Auto
 
 [MENU.PS_Classic]
 NOTE: Gamepad Icons value (brand name)
 EN: PS Classic
-TR: 
+TR: PS Classic
 
 [MENU.PS_Modern]
 NOTE: Gamepad Icons value (brand name)
 EN: PS Modern
-TR: 
+TR: PS Újszerű
 
 [MENU.Xbox]
 NOTE: Gamepad Icons value (brand name)
 EN: Xbox
-TR: 
+TR: Xbox
 
 [MENU.Nintendo]
 NOTE: Gamepad Icons value (brand name)
 EN: Nintendo
-TR: 
+TR: Nintendo
 
 [MENU.Steam]
 NOTE: Gamepad Icons value (brand name)
 EN: Steam
-TR: 
+TR: Steam
 
 [MENU.Function]
 NOTE: Controls screen column heading over the action names; max ~12 characters
 EN: Function
-TR: 
+TR: Funkció
 
 [MENU.Keyboard]
 NOTE: Controls screen column heading; max ~9 characters
 EN: Keyboard
-TR: 
+TR: Bill.űzet
 
 [MENU.Controller]
 NOTE: Controls screen column heading; max ~8 characters
 EN: Controller
-TR: 
+TR: Vezérlő
 
 [MENU.Reset]
 NOTE: Controls screen row: reset every bind to its default
 EN: Reset
-TR: 
+TR: Visszaállítás
 
 [MENU.Reset_controls?]
 NOTE: Controls screen confirm question, Yes / No below
 EN: Reset controls?
-TR: 
+TR: Bill. visszaállítása?
 
 [MENU.Yes]
 NOTE: confirm answer
 EN: Yes
-TR: 
+TR: Igen
 
 [MENU.No]
 NOTE: confirm answer
 EN: No
-TR: 
+TR: Nem
 
 [MENU.Move_Up]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Move Up
-TR: 
+TR: Mozg. Fel
 
 [MENU.Move_Down]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Move Down
-TR: 
+TR: Mozg. Hátra
 
 [MENU.Turn_Left]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Turn Left
-TR: 
+TR: Ford. Balra
 
 [MENU.Turn_Right]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Turn Right
-TR: 
+TR: Ford. Jobbra
 
 [MENU.Action_/_Shoot]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Action / Shoot
-TR: 
+TR: Csel. / Lövés
 
 [MENU.Run]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Run
-TR: 
+TR: Futás
 
 [MENU.Sidestep_Left]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Sidestep Left
-TR: 
+TR: Bal Oldall.
 
 [MENU.Sidestep_Right]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Sidestep Right
-TR: 
+TR: Jobb Oldall.
 
 [MENU.View]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: View
-TR: 
+TR: Megtekintés
 
 [MENU.Aim]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Aim
-TR: 
+TR: Célzás
 
 [MENU.Pause]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Pause
-TR: 
+TR: Szünet
 
 [MENU.Inventory]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Inventory
-TR: 
+TR: Felszerelés
 
 [MENU.Reload]
 NOTE: used in two places: the inventory command for a weapon (max ~10 characters); the Controls screen action, a colon follows (max ~12 characters)
 EN: Reload
-TR: 
+TR: Újratöltés
 
 [MENU.Cycle_Weapons]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Cycle Weapons
-TR: 
+TR: Fegyv. váltás
 
 [MENU.Quick_Heal]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Quick Heal
-TR: 
+TR: Gy. Gyógy.
 
 [MENU.Quick_Turn]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Quick Turn
-TR: 
+TR: Gy. Fordulás
 
 [MENU.Rear_Look]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Rear Look
-TR: 
+TR: Hátsó Nézet
 
 [MENU.Change_Camera]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Change Camera
-TR: 
+TR: Kamera Vált.
 
 [MENU.Swap_Shoulder]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Swap Shoulder
-TR: 
+TR: Váll vált.
 
 [MENU.Quick_Options]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Quick Options
-TR: 
+TR: Gy. Opciók
 
 [MENU.Quick_Save]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Quick Save
-TR: 
+TR: Gy. Mentés
 
 [MENU.Quick_Load]
 NOTE: Controls screen action, a colon follows; max ~12 characters
 EN: Quick Load
-TR: 
+TR: Gy. Betöltés
 
 [MENU.LOAD]
 EN: LOAD
-TR: 
+TR: BETÖLTÉS
 
 [MENU.CONTINUE]
 EN: CONTINUE
-TR: 
+TR: FOLYTATÁS
 
 [MENU.START]
 EN: START
-TR: 
+TR: START
 
 [MENU.OPTION]
 EN: OPTION
-TR: 
+TR: OPCIÓK
 
 [MENU.EXIT]
 EN: EXIT
-TR: 
+TR: KILÉPÉS
 
 [MENU.EASY]
 EN: EASY
-TR: 
+TR: KÖNNYŰ
 
 [MENU.NORMAL]
 EN: NORMAL
-TR: 
+TR: NORMÁL
 
 [MENU.HARD]
 EN: HARD
-TR: 
+TR: NEHÉZ
 
 [MENU.OPTION_S]
 EN: OPTION S
-TR: 
+TR: OPCIÓ S
 
 [MENU.EXTRA_OPTION_S]
 EN: EXTRA OPTION S
-TR: 
+TR: EXTRA OPCIÓ S
 
 [MENU.Exit]
 EN: Exit
-TR: 
+TR: Kilépés
 
 [MENU.Brightness_Level]
 EN: Brightness Level
-TR: 
+TR: Fényerő szintje
 
 [MENU.Controller_Config]
 EN: Controller Config
-TR: 
+TR: Játékvezérlő Beáll.
 
 [MENU.Vibration]
 EN: Vibration
-TR: 
+TR: Vibráció
 
 [MENU.Auto_Load]
 EN: Auto Load
-TR: 
+TR: Auto Betöltés
 
 [MENU.Language]
 EN: Language
-TR: 
+TR: Nyelv
 
 [MENU.Sound]
 EN: Sound
-TR: 
+TR: Hang
 
 [MENU.BGM_Volume]
 EN: BGM Volume
-TR: 
+TR: Háttérzene
 
 [MENU.SE_Volume]
 EN: SE Volume
-TR: 
+TR: Hanghatások
 
 [MENU.Voice]
 EN: Voice
-TR: 
+TR: Beszéd
 
 [MENU.Stereo]
 EN: Stereo
-TR: 
+TR: Sztereó
 
 [MENU.Monaural]
 EN: Monaural
-TR: 
+TR: Monó
 
 [MENU.Weapon_Control]
 EN: Weapon Control
-TR: 
+TR: Fegyver Irányítás
 
 [MENU.Blood_Color]
 EN: Blood Color
-TR: 
+TR: Vér Színe
 
 [MENU.View_Control]
 EN: View Control
-TR: 
+TR: Nézet Irányítás
 
 [MENU.Retreat_Turn]
 EN: Retreat Turn
@@ -620,15 +620,15 @@ TR:
 
 [MENU.Walk/Run_Control]
 EN: Walk/Run Control
-TR: 
+TR: Séta/Futás Irány.
 
 [MENU.Auto_Aiming]
 EN: Auto Aiming
-TR: 
+TR: Auto célzás
 
 [MENU.View_Mode]
 EN: View Mode
-TR: 
+TR: Nézetmód
 
 [MENU.Bullet_Adjust]
 EN: Bullet Adjust
@@ -636,256 +636,256 @@ TR:
 
 [MENU.Press]
 EN: Press
-TR: 
+TR: Nyomás
 
 [MENU.Switch]
 EN: Switch
-TR: 
+TR: Kapcsolás
 
 [MENU.Normal]
 EN: Normal
-TR: 
+TR: Normál
 
 [MENU.Green]
 EN: Green
-TR: 
+TR: Zöld
 
 [MENU.Violet]
 EN: Violet
-TR: 
+TR: Fialka
 
 [MENU.Black]
 EN: Black
-TR: 
+TR: Fekete
 
 [MENU.Reverse]
 EN: Reverse
-TR: 
+TR: Visszavon
 
 [MENU.Self_View]
 EN: Self View
-TR: 
+TR: Önnézet
 
 [MENU.PAUSE]
 EN: PAUSE
-TR: 
+TR: SZÜNET
 
 [MENU.PAUSED]
 EN: PAUSED
-TR: 
+TR: SZÜNETEL
 
 [MENU.Is_it_OK_to_save?]
 EN: Is it OK to save?
-TR: 
+TR: Mentesz?
 
 [MENU.Yes_____________No]
 EN: Yes No
-TR: 
+TR: Igen Nem
 
 [MENU.NEXT_GAME_MODE]
 EN: NEXT GAME MODE
-TR: 
+TR: KÖVETKEZŐ JÁTÉKMÓD
 
 [MENU.Is_it_OK_to_overwrite?]
 EN: Is it OK to overwrite?
-TR: 
+TR: Mentés felülírása?
 
 [MENU.Is_it_OK_to_format?]
 EN: Is it OK to format?
-TR: 
+TR: Formázás megkezdése?
 
 [MENU.FILE]
 EN: FILE
-TR: 
+TR: FÁJL
 
 [MENU.Data]
 EN: Data
-TR: 
+TR: Adat
 
 [MENU.Save]
 EN: Save
-TR: 
+TR: Mentés
 
 [MENU.Time]
 EN: Time
-TR: 
+TR: Idő
 
 [MENU.You_need_1_free_block
 __to_create_a_new_file.]
 EN: You need 1 free block to create a new file.
-TR: 
+TR: 1 szabad blokk kell az új mentéshez.
 
 [MENU.You_removed_the_MEMORY_CARD!]
 EN: You removed the MEMORY CARD!
-TR: 
+TR: MEMÓRIAKÁRTYA eltávolítva!
 
 [MENU.Now_formatting...]
 EN: Now formatting...
-TR: 
+TR: Formázás...
 
 [MENU.Now_saving...]
 EN: Now saving...
-TR: 
+TR: Mentés...
 
 [MENU.Unable_to_create_a_new_file.]
 EN: Unable to create a new file.
-TR: 
+TR: Nem lehet új fájlt létrehozni.
 
 [MENU.Finished_saving.]
 EN: Finished saving.
-TR: 
+TR: Mentés befejezve.
 
 [MENU.Failed_to_save!]
 EN: Failed to save!
-TR: 
+TR: Mentés  meghiúsult!.
 
 [MENU.The_data_is_not_found!]
 EN: The data is not found!
-TR: 
+TR: Adat nem található!
 
 [MENU.The_data_is_damaged!]
 EN: The data is damaged!
-TR: 
+TR: Az adat sérült!
 
 [MENU.Failed_to_load!]
 EN: Failed to load!
-TR: 
+TR: Betöltés meghiúsult!
 
 [MENU.Finished_loading.]
 EN: Finished loading.
-TR: 
+TR: Betöltés befejezve.
 
 [MENU.Now_loading...]
 EN: Now loading...
-TR: 
+TR: Betöltés...
 
 [MENU.Anywhere]
 EN: Anywhere
-TR: 
+TR: Akárhol
 
 [MENU.Cafe]
 EN: Cafe
-TR: 
+TR: Kávézó
 
 [MENU.Store]
 EN: Store
-TR: 
+TR: Üzlet
 
 [MENU.Infirmary]
 EN: Infirmary
-TR: 
+TR: Ispotály
 
 [MENU.Doghouse]
 EN: Doghouse
-TR: 
+TR: Kutyaól
 
 [MENU.Church]
 EN: Church
-TR: 
+TR: Templom
 
 [MENU.Garage]
 EN: Garage
-TR: 
+TR: Garázs
 
 [MENU.Police]
 EN: Police
-TR: 
+TR: Rendőrség
 
 [MENU.Reception]
 EN: Reception
-TR: 
+TR: Recepció
 
 [MENU.Room_302]
 EN: Room 302
-TR: 
+TR: 302-es szoba
 
 [MENU.Director's]
 EN: Director's
-TR: 
+TR: Rendező
 
 [MENU.Jewelry_shop]
 EN: Jewelry shop
-TR: 
+TR: Ékszerbolt
 
 [MENU.Pool_hall]
 EN: Pool hall
-TR: 
+TR: Billiárdterem
 
 [MENU.Antique_shop]
 EN: Antique shop
-TR: 
+TR: Régiségbolt
 
 [MENU.Theme_park]
 EN: Theme park
-TR: 
+TR: Kalandpark
 
 [MENU.Boat]
 EN: Boat
-TR: 
+TR: Hajó
 
 [MENU.Bridge]
 EN: Bridge
-TR: 
+TR: Híd
 
 [MENU.Lighthouse]
 EN: Lighthouse
-TR: 
+TR: Világítótorony
 
 [MENU.Sewer]
 EN: Sewer
-TR: 
+TR: Csatornák
 
 [MENU.Nowhere]
 EN: Nowhere
-TR: 
+TR: Sehol
 
 [MENU.Child's_room]
 EN: Child's room
-TR: 
+TR: Gyerekszoba
 
 [MENU.Next_fear]
 EN: Next fear
-TR: 
+TR: Új rettegés
 
 [MENU.Use]
 EN: Use
-TR: 
+TR: Használ
 
 [MENU.Equip]
 EN: Equip
-TR: 
+TR: Felszerel
 
 [MENU.Unequip]
 EN: Unequip
-TR: 
+TR: Leszerel
 
 [MENU.Detail]
 EN: Detail
-TR: 
+TR: Részletek
 
 [MENU.Look]
 EN: Look
-TR: 
+TR: Nézet
 
 [MENU.Equipment]
 EN: Equipment
-TR: 
+TR: Felszerelés
 
 [MENU.Option]
 EN: Option
-TR: 
+TR: Opció
 
 [MENU.Command]
 EN: Command
-TR: 
+TR: Parancs
 
 [MENU.Status]
 EN: Status
-TR: 
+TR: Állapot
 
 [MENU.Name:]
 EN: Name:
-TR: 
+TR: Név:
 
 [MENU.Preload_Chunks]
 EN: Preload Chunks
