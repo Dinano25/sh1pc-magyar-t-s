@@ -1026,87 +1026,87 @@ TR: Vak találatok
 [MENU.PC_Options]
 NOTE: menu heading
 EN: PC Options
-TR: 
+TR: PC Beállítások
 
 [MENU.[R]_Reset]
 NOTE: hint beside the heading, keep [R]
 EN: [R] Reset
-TR: 
+TR: [R] Visszaáll.
 
 [MENU.Resolution]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Resolution
-TR: 
+TR: Felbontás
 
 [MENU.Window_Mode]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Window Mode
-TR: 
+TR: Ablak Nézet
 
 [MENU.VSync]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: VSync
-TR: 
+TR: VSync
 
 [MENU.Texture_Filter]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Texture Filter
-TR: 
+TR: Textúra Szűrő
 
 [MENU.PGXP]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: PGXP
-TR: 
+TR: PGXP
 
 [MENU.Antialiasing]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Antialiasing
-TR: 
+TR: Élsimítás
 
 [MENU.Post_Process]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Post Process
-TR: 
+TR: Útófeldolgozás
 
 [MENU.Tone_Mapping]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Tone Mapping
-TR: 
+TR: Tónusfelismerés
 
 [MENU.Map]
 NOTE: used in three places: the inventory screen box that opens the map (max ~10 characters); the PC Options Graphics row that picks the New Game start map (max ~14 characters); the Controls screen action that opens the map, a colon follows (max ~12 characters)
 EN: Map
-TR: 
+TR: Térkép
 
 [MENU.Next_Page]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
 EN: Next Page
-TR: 
+TR: Következő o.
 
 [MENU.Back]
 NOTE: row name, Graphics page, max ~14 characters (also used in the original menus)
-EN: Back
+EN: Vissza
 TR: 
 
 [MENU.Flashlight]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Flashlight
-TR: 
+TR: Zseblámpa
 
 [MENU.Beam_Intensity]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Beam Intensity
-TR: 
+TR: Sugár erősség
 
 [MENU.Beam_Size]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Beam Size
-TR: 
+TR: Sugár méret
 
 [MENU.Fog_Strength]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Fog Strength
-TR: 
+TR: Ködsűrűség
 
 [MENU.Disable_Culling]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
@@ -1116,177 +1116,177 @@ TR:
 [MENU.FPS_Limit]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: FPS Limit
-TR: 
+TR: FPS Sapka
 
 [MENU.FMV_Movie_Vol]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: FMV Movie Vol
-TR: 
+TR: FMV Videóméret
 
 [MENU.Weather_Rate]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Weather Rate
-TR: 
+TR: Időjárás hatás
 
 [MENU.Prev_Page]
 NOTE: row name, System page, max ~15 characters (also used in the original menus)
 EN: Prev Page
-TR: 
+TR: Előző o.
 
 [MENU.2D_Controls]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: 2D Controls
-TR: 
+TR: 2D Irányítás
 
 [MENU.Mouse_Sensitivity]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: Mouse Sensitivity
-TR: 
+TR: Egér érzékenysége
 
 [MENU.Pad_Sensitivity]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: Pad Sensitivity
-TR: 
+TR: Érintőlap érz.
 
 [MENU.Invert_Mouse_Y]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: Invert Mouse Y
-TR: 
+TR: Y Egér Ten. Megf.
 
 [MENU.Invert_Pad_Y]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: Invert Pad Y
-TR: 
+TR: Y Élap Ten. Megf.
 
 [MENU.Bullet_Decals]
 NOTE: row name, Controls page, max ~17 characters (also used in the original menus)
 EN: Bullet Decals
-TR: 
+TR: Töltény Matrica
 
 [MENU.Aim_Assist]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: Aim Assist
-TR: 
+TR: Célzá rásegítés
 
 [MENU.First_Person_FOV]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: First Person FOV
-TR: 
+TR: Elülső látószög
 
 [MENU.Third_Person_FOV]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: Third Person FOV
-TR: 
+TR: Külső látószög
 
 [MENU.OTS_FOV]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: OTS FOV
-TR: 
+TR: Vállnézet szög
 
 [MENU.Aim_Zoom]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: Aim Zoom
-TR: 
+TR: Célzás-közelítés
 
 [MENU.OTS_Aim_Zoom]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: OTS Aim Zoom
-TR: 
+TR: Vállcélzás Köz.
 
 [MENU.OTS_Aim_In_TPS]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: OTS Aim In TPS
-TR: 
+TR: Vállc Kü.nézetben
 
 [MENU.Camera_Collision]
 NOTE: row name, Camera page, max ~17 characters (also used in the original menus)
 EN: Camera Collision
-TR: 
+TR: Kamera Ütközés
 
 [MENU.Minimap]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Minimap
-TR: 
+TR: Minitérkép
 
 [MENU.Minimap_Scale]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Minimap Scale
-TR: 
+TR: Minitérkép Méret
 
 [MENU.Minimap_Corner]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Minimap Corner
-TR: 
+TR: Minitérkép Sarka
 
 [MENU.Minimap_Opacity]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Minimap Opacity
-TR: 
+TR: Minitérkép Átlát.
 
 [MENU.Minimap_Reqs_Map]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Minimap Reqs Map
-TR: 
+TR: Minit. Önbetöltés
 
 [MENU.Low_HP_Glow]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Low HP Glow
-TR: 
+TR: A. ÉP Ragyogás
 
 [MENU.Crosshair]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Crosshair
-TR: 
+TR: Célkereszt
 
 [MENU.Crosshair_Size]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Crosshair Size
-TR: 
+TR: Célkereszt Méret
 
 [MENU.Text_Size]
 NOTE: row name, HUD page, max ~17 characters (also used in the original menus)
 EN: Text Size
-TR: 
+TR: Szöveg Méret
 
 [MENU.Windowed]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Windowed
-TR: 
+TR: Ablakba
 
 [MENU.Fullscreen]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Fullscreen
-TR: 
+TR: Teljes Kép.
 
 [MENU.Borderless]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Borderless
-TR: 
+TR: Határtalan
 
 [MENU.Off]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Off
-TR: 
+TR: Ki
 
 [MENU.On]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: On
-TR: 
+TR: Be
 
 [MENU.Dither]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Dither
-TR: 
+TR: Rezgés
 
 [MENU.Bilinear]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Bilinear
-TR: 
+TR: Bilineáris
 
 [MENU.Trilinear]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Trilinear
-TR: 
+TR: Trilineáris
 
 [MENU.Aniso_2x]
 NOTE: setting value, max ~11 characters (also used in the original menus)
@@ -1311,12 +1311,12 @@ TR:
 [MENU.CRT]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: CRT
-TR: 
+TR: Kéncső hat.
 
 [MENU.Scanlines]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Scanlines
-TR: 
+TR: Vonósugár
 
 [MENU.Vignette]
 NOTE: setting value, max ~11 characters (also used in the original menus)
@@ -1326,27 +1326,27 @@ TR:
 [MENU.Color_Grade]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Color Grade
-TR: 
+TR: Fakó
 
 [MENU.Film_Grain]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Film Grain
-TR: 
+TR: Filmhatás
 
 [MENU.Sharpen]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Sharpen
-TR: 
+TR: Élesítés
 
 [MENU.PSX_Retro]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: PSX Retro
-TR: 
+TR: PS1 Retró
 
 [MENU.Cinematic]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Cinematic
-TR: 
+TR: Mozihatás
 
 [MENU.Reinhard]
 NOTE: setting value, max ~11 characters (also used in the original menus)
@@ -1361,57 +1361,57 @@ TR:
 [MENU.Filmic]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Filmic
-TR: 
+TR: Filmes
 
 [MENU.Classic]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Classic
-TR: 
+TR: Klasszikus
 
 [MENU.C_+_Shadows]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: C + Shadows
-TR: 
+TR: K + Árnyék
 
 [MENU.Modern]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: Modern
-TR: 
+TR: Újszerű
 
 [MENU.M_+_Shadows]
 NOTE: setting value, max ~11 characters (also used in the original menus)
 EN: M + Shadows
-TR: 
+TR: Ú + Árnyék
 
 [MENU.Top_L]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Top L
-TR: 
+TR: Bal Fent
 
 [MENU.Top_R]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Top R
-TR: 
+TR: Jobb F.
 
 [MENU.Bottom_L]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Bottom L
-TR: 
+TR: Bal Lent
 
 [MENU.Bottom_R]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Bottom R
-TR: 
+TR: Jobb L.
 
 [MENU.Square]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Square
-TR: 
+TR: Négyszög
 
 [MENU.Circle]
 NOTE: setting value, max ~8 characters (also used in the original menus)
 EN: Circle
-TR: 
+TR: Kör
 
 [MENU.30_Hz]
 NOTE: setting value, max ~11 characters (also used in the original menus)
