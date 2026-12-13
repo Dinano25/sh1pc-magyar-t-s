@@ -1432,322 +1432,322 @@ TR:
 [QUICK.Graphics]
 NOTE: page name (title bar and Previous / Next row)
 EN: Graphics
-TR: 
+TR: Képi beállítások
 
 [QUICK.Lighting_&_Effects]
 NOTE: page name (title bar and Previous / Next row)
 EN: Lighting & Effects
-TR: 
+TR: Fények és Hatások
 
 [QUICK.HUD]
 NOTE: page name (title bar and Previous / Next row)
 EN: HUD
-TR: 
+TR: Kezelő Felület
 
 [QUICK.Audio]
 NOTE: page name (title bar and Previous / Next row)
 EN: Audio
-TR: 
+TR: Hang
 
 [QUICK.View]
 NOTE: page name (title bar and Previous / Next row)
 EN: View
-TR: 
+TR: Nézet
 
 [QUICK.Cheats]
 NOTE: page name (title bar and Previous / Next row)
 EN: Cheats
-TR: 
+TR: Csalások
 
 [QUICK.Cheat_Actions]
 NOTE: page name (title bar and Previous / Next row)
 EN: Cheat Actions
-TR: 
+TR: Csalás Parancsok
 
 [QUICK.Debug]
 NOTE: page name (title bar and Previous / Next row)
 EN: Debug
-TR: 
+TR: Hibakeresés
 
 [QUICK.Debug_Actions]
 NOTE: page name (title bar and Previous / Next row)
 EN: Debug Actions
-TR: 
+TR: Hibakereső Parancsok
 
 [QUICK.Controls]
 NOTE: page name (title bar and Previous / Next row)
 EN: Controls
-TR: 
+TR: Irányítások
 
 [QUICK.QUICK_OPTIONS]
 NOTE: title bar, before the page name
 EN: QUICK OPTIONS
-TR: 
+TR: Gyorsmenü
 
 [QUICK.Classic]
 NOTE: camera name in the View page title
 EN: Classic
-TR: 
+TR: Klasszikus
 
 [QUICK.Thirdperson]
 NOTE: camera name in the View page title
 EN: Thirdperson
-TR: 
+TR: Külső Nézet
 
 [QUICK.Over-the-Shoulder]
 NOTE: camera name in the View page title
 EN: Over-the-Shoulder
-TR: 
+TR: Váll Feletti
 
 [QUICK.Firstperson]
 NOTE: camera name in the View page title
 EN: Firstperson
-TR: 
+TR: Belsőnézet
 
 [QUICK.Previous]
 NOTE: page row: go to the previous page
 EN: Previous
-TR: 
+TR: Előző
 
 [QUICK.Next]
 NOTE: page row: go to the next page
 EN: Next
-TR: 
+TR: Következő
 
 [QUICK.Close]
 NOTE: bottom row: close the menu
 EN: Close
-TR: 
+TR: Bezárás
 
 [QUICK.Shadow_Resolution]
 NOTE: row name
 EN: Shadow Resolution
-TR: 
+TR: Árnyékok Felbontása
 
 [QUICK.Dream_Blur]
 NOTE: row name
 EN: Dream Blur
-TR: 
+TR: Álom Hatás
 
 [QUICK.Dream_Blur_Strength]
 NOTE: row name
 EN: Dream Blur Strength
-TR: 
+TR: Álom Hatás Erősség
 
 [QUICK.Crosshair_Style]
 NOTE: row name
 EN: Crosshair Style
-TR: 
+TR: Célkereszt Típus
 
 [QUICK.Speaker_Layout]
 NOTE: row name
 EN: Speaker Layout
-TR: 
+TR: Hangszóró Kiosztás
 
 [QUICK.Music_Volume]
 NOTE: row name
 EN: Music Volume
-TR: 
+TR: Hangerő
 
 [QUICK.Effects_Volume]
 NOTE: row name
 EN: Effects Volume
-TR: 
+TR: Hatás Erősség
 
 [QUICK.Dialog_Pause]
 NOTE: row name
 EN: Dialog Pause
-TR: 
+TR: Dialógus Szünet
 
 [QUICK.Disable_D-pad_for_Movement]
 NOTE: row name
 EN: Disable D-pad for Movement
-TR: 
+TR: D-pad Letiltása Mozgásra
 
 [QUICK.Edit_Keybinds]
 NOTE: row name
 EN: Edit Keybinds
-TR: 
+TR: Gyorsbillenyűk Szerkesztése
 
 [QUICK.Control_Type]
 NOTE: row name
 EN: Control Type
-TR: 
+TR: Irányításfajta
 
 [QUICK.Aspect_Trim]
 NOTE: row name
 EN: Aspect Trim
-TR: 
+TR: Látószög Vágása
 
 [QUICK.FOV]
 NOTE: row name
 EN: FOV
-TR: 
+TR: FOV
 
 [QUICK.Vertical_Shift]
 NOTE: row name
 EN: Vertical Shift
-TR: 
+TR: Függőleges Mozgatás
 
 [QUICK.Cutscene_Shift]
 NOTE: row name
 EN: Cutscene Shift
-TR: 
+TR: Jelenet Mozgatás
 
 [QUICK.Reset_View_Settings]
 NOTE: row name
 EN: Reset View Settings
-TR: 
+TR: Nézet Beállítások Visszaállítása
 
 [QUICK.Horizontal_FOV]
 NOTE: row name
 EN: Horizontal FOV
-TR: 
+TR: Vízszintes FOV
 
 [QUICK.Vertical_FOV]
 NOTE: row name
 EN: Vertical FOV
-TR: 
+TR: Függőleges FOV
 
 [QUICK.Pixel_Aspect]
 NOTE: row name
 EN: Pixel Aspect
-TR: 
+TR: Pixel Szemszög
 
 [QUICK.OTS_Aim_(while_in_TPS)]
 NOTE: row name
 EN: OTS Aim (while in TPS)
-TR: 
+TR: Vállnézet Célzás Külső Nézetben
 
 [QUICK.Aim_Zoom]
 NOTE: row name
 EN: Aim Zoom
-TR: 
+TR: Célzás Közelítés
 
 [QUICK.Rest_Zoom]
 NOTE: row name
 EN: Rest Zoom
-TR: 
+TR: Közelítés Visszaállítása
 
 [QUICK.Rest_X_(left/right)]
 NOTE: row name
 EN: Rest X (left/right)
-TR: 
+TR: X Visszaállítása (bal/jobb)
 
 [QUICK.Rest_Y_(up/down)]
 NOTE: row name
 EN: Rest Y (up/down)
-TR: 
+TR: Y Visszaállítása (fel/le)
 
 [QUICK.Aim_X_(left/right)]
 NOTE: row name
 EN: Aim X (left/right)
-TR: 
+TR: X Célzás (bal/jobb)
 
 [QUICK.Aim_Y_(up/down)]
 NOTE: row name
 EN: Aim Y (up/down)
-TR: 
+TR: Y Célzás (fel/le)
 
 [QUICK.Head_X_(left/right)]
 NOTE: row name
 EN: Head X (left/right)
-TR: 
+TR: X Fej (bal/jobb)
 
 [QUICK.Head_Y_(up/down)]
 NOTE: row name
 EN: Head Y (up/down)
-TR: 
+TR: Y Fej (fel/le)
 
 [QUICK.Head_Z_(fwd/back)]
 NOTE: row name
 EN: Head Z (fwd/back)
-TR: 
+TR: Z Fej (előre/hátra)
 
 [QUICK.Melee_Swing_Pullback]
 NOTE: row name
 EN: Melee Swing Pullback
-TR: 
+TR: Közelharci Fegy. Lódítás
 
 [QUICK.Auto]
 NOTE: Speaker Layout value
 EN: Auto
-TR: 
+TR: Auto
 
 [QUICK.Stereo]
 NOTE: Speaker Layout value
 EN: Stereo
-TR: 
+TR: Sztereó
 
 [QUICK.Quad]
 NOTE: Speaker Layout value
 EN: Quad
-TR: 
+TR: Négyes
 
 [QUICK.HRTF]
 NOTE: Speaker Layout value
 EN: HRTF
-TR: 
+TR: HRTF
 
 [QUICK.Simple]
 NOTE: Control Type value
 EN: Simple
-TR: 
+TR: Egyszerű
 
 [QUICK.Advanced]
 NOTE: Control Type value
 EN: Advanced
-TR: 
+TR: Haladó
 
 [QUICK.{n}_rows]
 NOTE: value, e.g. "+2 rows" (screen rows). Keep {n}
 EN: {n} rows
-TR: 
+TR: {n} sor
 
 [QUICK.(default)]
 NOTE: shown after a FOV value that is the default
 EN: (default)
-TR: 
+TR: (alap)
 
 [QUICK.(off)]
 NOTE: shown after Dream Blur Strength while Dream Blur is off
 EN: (off)
-TR: 
+TR: (ki)
 
 [QUICK.(simple)]
 NOTE: shown after Aspect Trim when it only applies to Simple
 EN: (simple)
-TR: 
+TR: (egyszerű)
 
 [QUICK.Up/Down_select]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: Up/Down select
-TR: 
+TR: Fel/Le Kiválasztás
 
 [QUICK.Left/Right_adjust]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: Left/Right adjust
-TR: 
+TR: Bal/Jobb Igazítás
 
 [QUICK.Q/E_or_PgUp/PgDn_page]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: Q/E or PgUp/PgDn page
-TR: 
+TR: Q/E vagy PgUp/PgDn Oldalugráshoz
 
 [QUICK.Drag_the_title_to_move]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: Drag the title to move
-TR: 
+TR: Cím mozgatása fogással
 
 [QUICK.{key}_or_Esc_close]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: {key} or Esc close
-TR: 
+TR: {key} vagy ESC a bezáráshoz
 
 [QUICK.*_needs_restart]
 NOTE: help line at the bottom. Keep key names and {key}
 EN: * needs restart
-TR: 
+TR: * újraindítást igényel
 
 
 
